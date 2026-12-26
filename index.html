@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ANKH TEST 19 | 公開デモ</title>
+  <title>ANKH TEST 21 | 公開デモ</title>
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
@@ -419,7 +419,7 @@ main.container:has(#calendar.active){max-width:1300px;padding:10px 12px}
 .report-cat-tab{flex:1;white-space:nowrap;min-width:64px}
 .report-cat-tab.active[data-cat=byshop],.report-cat-tab.active[data-cat=byteam]{background:var(--navy);color:white}
 .agbar{display:grid;grid-template-columns:80px 1fr 95px;align-items:center;gap:8px;font-size:12px;margin:10px 0}
-.agbar i{background:#b69a6b;height:9px;border-radius:3px}
+.agbar i{background:#527A9E;height:9px;border-radius:3px}
 .agbar b{text-align:right}
 @media(max-width:540px){.daybar{gap:3px}.daybar .step{padding:0 7px}#bookDate{width:133px;font-size:14px}.summaryDay{font-size:10px}.summaryDay strong{font-size:12px}.report-cat-tab{min-width:22%}}
 
@@ -661,13 +661,18 @@ body:has(#castPanel.show){overflow:hidden}
 .heatGrid small{width:40px;font-size:12px}
 .heatGrid section+section small{width:18px}
 .heatGrid b{flex:1;padding:8px 1px;text-align:center;font-size:clamp(11px,3.35vw,15px);overflow-wrap:anywhere}
-.heat16 [data-level]{background:#f7f3e9;color:#43311d;border-radius:7px}
-.heat16 [data-level="1"]{background:#efdfbb}
-.heat16 [data-level="2"]{background:#dab675}
-.heat16 [data-level="3"]{background:#956927;color:white}
-.heat16 [data-level="4"]{background:#66431b;color:white}
+.heat16 [data-level]{background:#D99160;color:#0b1c30;border-radius:7px}
+.heat16 [data-level="1"]{background:#F3D5BC}
+.heat16 [data-level="2"]{background:#D2E2EC}
+.heat16 [data-level="3"]{background:#7396B5}
+.heat16 [data-level="4"]{background:#315678;color:white}
 .heat16 [data-level="unknown"]{background:#eee;color:#434343}
 .heatKey{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:12px;color:#636363}
+.heatKey span{flex:1;max-width:62px;text-align:center;padding:5px 0;font-size:11px;font-weight:600}
+.rateNote{display:block;color:#596573;font-size:11px;line-height:1.6;margin-top:10px}
+.heat16 .agline>div{display:flex;gap:3px}
+@media(max-width:380px){.heat16 button{padding:8px 7px;font-size:12px}}
+@media(max-width:330px){#metrics .heat16 .agline{flex-wrap:wrap}.heat16 .agline>div{width:100%}.heat16 button{flex:1}}
 .heatKey i{width:18px;height:12px}
 #book17[aria-pressed=true]{background:#172940;color:white}
 .mode16 button:disabled{opacity:.45}
@@ -691,6 +696,34 @@ body:has(#castPanel.show){overflow:hidden}
 .bookingBatch #board .ticketCell.draft17{outline:2px dashed #e9bd63;outline-offset:-2px}
 .bookingBatch #board .ticketCell:disabled{opacity:.68}
 @media(max-height:530px){.bookingBatch #arrivalPanel{height:236px;max-height:none}}
+#rpBox{z-index:1250;padding:10px}
+#rpBox .modal{max-width:480px;max-height:94dvh;display:flex;flex-direction:column;gap:10px;padding:14px;overflow:hidden}
+#rpScroll{overflow:auto;overscroll-behavior:contain;min-height:0;overflow-wrap:anywhere;font-size:14px}
+.rpRow,#rpPresets{display:flex;align-items:center;gap:6px}
+.rpRow{justify-content:space-between}
+#rpBox label.rpRow{justify-content:start;padding:12px 0;font-weight:bold}
+#rpBox .step,.renew button,#rpDates button,#rpPresets button{background:white;color:var(--navy);border:1px solid var(--border);border-radius:10px;min-height:39px;font-size:14px;font-weight:600;padding:0 10px}
+#rpBox details{margin:8px 0 0;background:#f6f5f1;padding:12px;border-radius:12px}
+#rpBox summary{font-weight:bold;cursor:pointer;line-height:1.7}
+.rpFields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.rpFields label{min-width:0;font-size:12px}
+#rpBox select,#rpBox input:not([type=checkbox]){display:block;width:100%;min-width:0;max-width:100%;font-size:16px;border:1px solid var(--border);background:white;color:var(--navy);padding:7px;border-radius:8px;height:42px}
+#rpFixed{width:20px;height:20px;accent-color:var(--navy)}
+#rpPresets button{flex:1;padding:0;font-size:13px}
+#rpDates{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;margin:12px 0}
+#rpDates span{color:#667085;font-size:12px}
+#rpDates button{padding:0;font-size:13px;min-height:40px}
+#rpDates button[aria-pressed=true]{background:var(--navy);color:white;border-color:var(--navy)}
+#rpRange,#rpExceptions,.renew{margin-top:9px;font-size:13px;line-height:1.7;color:#526276}
+#rpExceptions,.renew strong{color:#994625}
+#rpStatus{font-size:14px;text-align:center;font-weight:bold}
+#rpSubmit:disabled{opacity:.5}
+#rpBox .rpRow,#rpSubmit{flex-shrink:0}
+#ticketButtons .rpRow button{font-size:13px;padding:6px 2px}
+.renew{padding:12px;border-radius:12px;background:white;border:1px solid var(--border)}
+.renew strong{display:block}
+#plans{margin-bottom:12px}
+#slotBox #rpMode{margin-top:6px}
 </style>
 </head>
 <body>
@@ -700,7 +733,7 @@ body:has(#castPanel.show){overflow:hidden}
     <div class="lock-sub">HAIR &amp; MAKE</div>
     <div class="lock-divider"></div>
     <div class="lock-prompt">公開デモ｜実際の顧客情報は入力しないでください</div>
-    <div class="lock-demo-pill">テスト19 ・ 体験用番号 1234</div>
+    <div class="lock-demo-pill">テスト21 ・ 体験用番号 1234</div>
     <div class="pin-dots" id="pinDots">
       <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
     </div>
@@ -747,7 +780,7 @@ body:has(#castPanel.show){overflow:hidden}
 
     <section id="viewDetail" class="view">
       <div class="card" id="detailProfile"></div>
-      <div class="card" id="detailStampCard"></div>
+      <div class="card" id="detailStampCard"></div><div id="plans"></div>
       <div class="btn-row">
         <button class="btn btn-outline" id="btnFreeCut" onclick="openRecordModal('free_cut')">✂️ 無料カットチケットを使う</button>
       </div>
@@ -804,10 +837,39 @@ body:has(#castPanel.show){overflow:hidden}
   <div class="agline"><label>メニュー<select id="service" class="select" onchange="resetBookingMenu()"><option>セット</option><option>メイク</option><option>美容メニュー</option><option>その他</option></select></label><label>料金（円）<input id="charge" type="number" min="0" required class="input"></label></div>
   <div class="agline"><label>支払方法<select id="payment" class="select"></select></label><label>指名料（円）<input class="input" id="fee" type="number" min="0" required></label><label>指名料の支払<select id="feePay" class="select"></select></label></div>
   <input class="input" id="bookNote" placeholder="メモ・施術内容" maxlength="80">
+  <select class="select" aria-label="予約の繰り返し" id="rpMode" onchange="el('slotSave').textContent=this.selectedIndex?'日付を選択':'予約を保存'"><option>今回のみ</option><option>翌日も同じ時間</option><option>複数日を選択</option><option>定期予約</option></select>
   <p id="slotError" role="alert"></p>
-  <div class="agline"><button class="btn btn-outline" type="button" id="blockSlot" onclick="toggleBlock()">× 休憩にする</button><button class="btn btn-primary">予約を保存</button></div>
+  <div class="agline"><button class="btn btn-outline" type="button" id="blockSlot" onclick="toggleBlock()">× 休憩にする</button><button class="btn btn-primary" id="slotSave">予約を保存</button></div>
  </form>
 </div>
+<div class="modal-backdrop" id="rpBox" role="dialog" aria-modal="true" aria-labelledby="rpTitle">
+<form class="modal" onsubmit="commitRepeat(event)" oninput="repeatInput(event)">
+ <div class="rpRow"><b id="rpTitle"></b><button class="step" type="button" onclick="closeModal('rpBox')">戻る</button></div>
+ <div id="rpScroll">
+ <b id="rpClient"></b>
+ <details id="rpDetails"><summary id="rpSummary"></summary>
+ <div class="rpFields">
+ <label>担当<select id="rpStaff"></select></label><label>開始<select id="rpStart"></select></label>
+ <label>メニュー<select id="rpservice"></select></label><label>所要時間<select id="rpduration"></select></label>
+ <label>料金（円）<input type="number" min="0" id="rpPrice" required></label><label>支払方法<select id="rppay"></select></label>
+ <label>指名料（円）<input type="number" min="0" id="rpFee" required></label><label>指名料の支払<select id="rpfeePay"></select></label>
+ </div><input id="rpNote" maxlength="80" placeholder="メモ・施術内容" aria-label="メモ">
+ </details>
+ <label class="rpRow"><input type="checkbox" id="rpFixed"> 定期予約（曜日指定）</label>
+ <div id="rpPresets">
+ <button type="button" onclick="presetRepeat(1)" id="rpOne">翌日</button>
+ <button type="button" onclick="presetRepeat(7)">1週間</button>
+ <button type="button" onclick="presetRepeat(0)">月末</button>
+ <button type="button" onclick="presetRepeat(31)">1ヶ月先</button>
+ </div>
+ <div id="rpDates"></div>
+ <label id="rpEndLine">終了日<input type="date" id="rpEnd"></label>
+ <div id="rpRange"></div>
+ <div id="rpExceptions"></div>
+ </div>
+ <div id="rpStatus" role="status"></div>
+ <button class="btn btn-primary" id="rpSubmit"></button>
+</form></div>
 <div class="modal-backdrop" id="ticket"><div class="modal">
  <div class="ticketTop"><strong id="ticketTime"></strong><div class="ticketTools"><button class="step" id="ticketEdit" hidden>編集</button><button class="step" onclick="closeModal('ticket')">閉じる</button></div></div>
  <div id="ticketInfo"></div><div id="ticketButtons"></div>
@@ -1635,7 +1697,7 @@ body:has(#castPanel.show){overflow:hidden}
         grid += i === 20 ? `<div class="stamp-cell goal ${filled ? 'filled' : ''}">20<br>FREE</div>` : `<div class="stamp-cell ${filled ? 'filled' : ''}">${i}</div>`;
       }
       document.getElementById('detailStampCard').innerHTML = `<div id="awardNote" hidden></div><div class="stamp-header"><div class="stamp-title-wrap"><div class="stamp-title serif">STAMP CARD</div><div class="stamp-rule">20個でカット1回無料</div></div><div class="stamp-count">${c.stamps} / 20</div></div><div class="stamp-grid">${grid}</div><button class="btn btn-primary btn-visit-inside" onclick="openRecordModal('hairset')">ご来店</button>`;
-      refreshAward();
+      refreshAward();showPlans(c);
       document.getElementById('btnFreeCut').disabled = c.freeCutStock <= 0;
       const hist = state.history.filter(h => h.customerId === c.id).sort((a, b) => b.date.localeCompare(a.date));
       const payLabel = { receivable: '売掛', cash: '現金', card: 'クレカ等' };
@@ -1685,7 +1747,7 @@ body:has(#castPanel.show){overflow:hidden}
       if(state.history.some(h=>h.customerId===editingCustomerId))return showToast('売上履歴のある顧客は削除できません');
       openConfirm('顧客の削除', 'この顧客と予約・施術履歴を削除しますか？', () => {
         state.customers = state.customers.filter(c => c.id !== editingCustomerId);
-        state.history = state.history.filter(h => h.customerId !== editingCustomerId); state.bookings=(state.bookings||[]).filter(b=>b.client!==editingCustomerId);
+        state.history = state.history.filter(h => h.customerId !== editingCustomerId); state.bookings=(state.bookings||[]).filter(b=>b.client!==editingCustomerId);state.series=(state.series||[]).filter(b=>b.client!==editingCustomerId);
         saveState(); closeModal('customerModal'); showToast('削除しました'); switchView('customers', true);
       });
     }
@@ -2257,7 +2319,7 @@ function reviewCancel(mode,rows){
       if (!trimmed || trimmed === oldName) return renderSettings();
       if (state.staffList.includes(trimmed)) { showToast('同じ名前のスタッフが既に存在します'); return renderSettings(); }
       state.staffList[index] = trimmed; state.staffColors[trimmed] = state.staffColors[oldName] || 'blue'; delete state.staffColors[oldName];
-      Object.values(state.days||{}).forEach(d=>[...d.shifts,...d.blocks].forEach(x=>{if(x.staff===oldName)x.staff=trimmed}));(state.bookings||[]).forEach(b=>{if(b.staff===oldName)b.staff=trimmed}); state.history.forEach(h => { if (h.staffName === oldName) h.staffName = trimmed; });
+      Object.values(state.days||{}).forEach(d=>[...d.shifts,...d.blocks].forEach(x=>{if(x.staff===oldName)x.staff=trimmed}));[...(state.bookings||[]),...(state.series||[])].forEach(b=>{if(b.staff===oldName)b.staff=trimmed;if(b.preferredStaff===oldName)b.preferredStaff=trimmed}); state.history.forEach(h => { if (h.staffName === oldName) h.staffName = trimmed; });
       state.customers.forEach(c => { if (c.shimei === oldName) c.shimei = trimmed; });
       if (state.lastStaffName === oldName) state.lastStaffName = trimmed;
       saveState(); renderSettings(); showToast('スタッフ名を更新しました');
@@ -2340,7 +2402,7 @@ function reviewCancel(mode,rows){
           renderSettings();
           showToast('バックアップから復元しました');
         }
-      } else if (pinConfirmAction === 'wipe') { state.customers = []; state.history = []; state.bookings=[];state.days={};state.audit=[];state.collections=[]; saveState(); renderStoreDropdowns(); renderSettings(); showToast('全顧客データを消去しました'); }
+      } else if (pinConfirmAction === 'wipe') { state.customers = []; state.history = []; state.bookings=[];state.series=[];state.days={};state.audit=[];state.collections=[]; saveState(); renderStoreDropdowns(); renderSettings(); showToast('全顧客データを消去しました'); }
       else if(pinConfirmAction==='reset'){
         const next=createSeedData();
         next.passcode=state.passcode;
@@ -2500,7 +2562,7 @@ function series(rows,a,b,unit,recordedOnly=false){
 function showMetric(key){
  metricKey=key;breakdown='day';drawInsights();window.scrollTo(0,0);
 }
-let heatSales=false;
+let heatMode='count';
 function trendChart(points){
   if(!points.length)return '<p>該当する売上はありません</p>';
   const values=points.map(p=>p.sales),hi=Math.max(...values),lo=Math.min(...values);
@@ -2519,34 +2581,93 @@ function trendChart(points){
   </div></div><div id="barVal" aria-live="polite">${text(values.indexOf(hi))}</div>
   <div class="extremes"><span>最高 ${money(hi)}</span><span>最低 ${money(lo)}</span></div>`;
 }
-function heatCard(rows){
+// Count a staff minute once, even for simultaneous visits. Never create shifts while viewing reports.
+function shiftUtilization(from,to,store){
+  const makeBins=n=>Array.from({length:n},()=>({available:0,used:0}));
+  const hours=makeBins(6),days=makeBins(7),dates=new Set(),work=new Map();
+  const today=todayStr();
+  const inRange=day=>day>=from&&day<=to;
+  const histories=new Map(state.history.filter(h=>inRange(h.date)).map(h=>[h.id,h]));
+  for(const [day,d] of Object.entries(state.days||{})){
+    if(inRange(day)&&day<=today&&d.shifts?.length)dates.add(day);
+  }
+  for(const b of state.bookings||[]){
+    if(!inRange(b.day))continue;
+    if(b.day<=today||b.status==='done')dates.add(b.day);
+    if(b.status!=='done'||free(b.staff)||b.service==='その他')continue;
+    const h=histories.get(b.historyId);
+    if(!h||h.date!==b.day||h.customerId!==b.client||h.bookingId&&h.bookingId!==b.id||store&&h.storeId!==store)continue;
+    const start=mins(h.time||b.start);
+    if(!Number.isFinite(start)||!(b.duration>0))continue;
+    if(!work.has(b.day))work.set(b.day,new Map());
+    const staff=work.get(b.day);
+    if(!staff.has(b.staff))staff.set(b.staff,[]);
+    staff.get(b.staff).push({start,end:start+b.duration});
+  }
+  const opening=16*60;
+  for(const date of dates){
+    const d=state.days?.[date],weekday=days[(parseLocalDate(date).getDay()+6)%7];
+    const shifts=d?.shifts?.length?d.shifts:state.staffList.map(staff=>({staff,on:true,start:'16:00',end:'22:00'}));
+    for(const s of shifts){
+      if(!s.on||free(s.staff))continue;
+      const minutes=new Uint8Array(360);
+      const mark=(value,start,end)=>minutes.fill(value,Math.max(0,start-opening),Math.max(0,end-opening));
+      mark(1,mins(s.start),mins(s.end));
+      for(const x of d?.blocks||[])if(x.staff===s.staff)mark(0,mins(x.start),mins(x.start)+x.duration);
+      for(const x of work.get(date)?.get(s.staff)||[]){
+        for(let t=Math.max(0,x.start-opening);t<Math.min(360,x.end-opening);t++)if(minutes[t])minutes[t]=2;
+      }
+      for(let t=0;t<360;t++)if(minutes[t]){
+        const hour=hours[Math.floor(t/60)];
+        hour.available++;weekday.available++;
+        if(minutes[t]===2){hour.used++;weekday.used++}
+      }
+    }
+  }
+  return {hours,days};
+}
+function utilizationLevel(p){return p<40?0:p<60?1:p<80?2:p<90?3:4}
+function heatCard(rows,from,to,store){
+  const rate=heatMode==='rate',heatSales=heatMode==='sales';
+  const usage=rate?shiftUtilization(from,to,store):null;
+
   const hours=Array(8).fill(0),days=Array(7).fill(0),first=new Map();
-  for(const h of rows){
-    if(!heatSales){
+  if(!rate){
+    if(!heatSales)for(const h of rows){
       if(getMenuCat(h)==='その他')continue;
       const key=h.date+'/'+h.customerId,old=first.get(key);
       if(!old||h.time&&(!old.time||h.time<old.time))first.set(key,h);
     }
+    for(const h of heatSales?rows:first.values()){
+      const value=heatSales?Number(h.price||0)+Number(h.nomFee||0):1;
+      const hour=/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(h.time)?+h.time.slice(0,2)-16:null;
+      hours[hour===null?7:hour>=0&&hour<6?hour:6]+=value;
+      days[(parseLocalDate(h.date).getDay()+6)%7]+=value;
+    }
   }
-  for(const h of heatSales?rows:first.values()){
-    const value=heatSales?Number(h.price||0)+Number(h.nomFee||0):1;
-    const hour=/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(h.time)?+h.time.slice(0,2)-16:null;
-    hours[hour===null?7:hour>=0&&hour<6?hour:6]+=value;
-    days[(parseLocalDate(h.date).getDay()+6)%7]+=value;
-  }
-  function column(title,labels,nums){
+  function column(title,labels,nums,bins){
     const main=nums.slice(0,labels.length===8?6:7),max=Math.max(...main),min=Math.min(...main);
-    return `<section><strong>${title}</strong>${nums.map((v,i)=>{
+    const cells=bins?bins.map(({used,available},i)=>{
+      const percent=available?100*used/available:null;
+      const level=available?utilizationLevel(percent):'unknown';
+      const label=available?Math.floor(1000*used/available)/10+'%':'—';
+      const detail=available?used+'分 / '+available+'分':'勤務枠なし';
+      return `<div><small>${labels[i]}</small><b data-level="${level}" title="${detail}" aria-label="${label} ${detail}">${label}</b></div>`;
+    }):nums.map((v,i)=>{
       if(i>=6&&labels.length===8&&!v)return '';
       const level=max===min?(v?2:0):Math.min(4,Math.max(0,Math.round((v-min)*4/(max-min))));
       return `<div><small>${labels[i]}</small><b data-level="${i===7?'unknown':level}">${heatSales?money(v):v+'人'}</b></div>`;
-    }).join('')}</section>`;
+    });
+    return `<section><strong>${title}</strong>${cells.join('')}</section>`;
   }
-  return `<div class="card heat16"><div class="agline"><b>混み具合</b><div><button aria-pressed="${!heatSales}" onclick="heatSales=false;drawInsights()">来店数</button><button aria-pressed="${heatSales}" onclick="heatSales=true;drawInsights()">売上</button></div></div>
-    <div class="heatGrid">${column('時間帯別',['16時台','17時台','18時台','19時台','20時台','21時台','時間外','未登録'],hours)}${column('曜日別',Array.from('月火水木金土日'),days)}</div>
-    <small class="heatKey">少 ${[0,1,2,3,4].map(i=>`<i data-level="${i}"></i>`).join('')} 多</small></div>`;
+  const modes=[['count','来店数'],['sales','売上'],['rate','稼働率']];
+  const legend=rate?['0%〜','40%〜','60%〜','80%〜','90%〜'].map((label,i)=>`<span data-level="${i}">${label}</span>`).join(''):
+    '少 '+[0,1,2,3,4].map(i=>`<i data-level="${i}"></i>`).join('')+' 多';
+  return `<div class="card heat16"><div class="agline"><b>混み具合</b><div>${modes.map(([key,label])=>`<button aria-pressed="${heatMode===key}" onclick="heatMode='${key}';drawInsights()">${label}</button>`).join('')}</div></div>
+    <div class="heatGrid">${column('時間帯別',['16時台','17時台','18時台','19時台','20時台','21時台','時間外','未登録'],hours,usage?.hours)}${column('曜日別',Array.from('月火水木金土日'),days,usage?.days)}</div>
+    <small class="heatKey">${legend}</small>
+    ${rate?`<small class="rateNote">${store?'選択店の':''}来店済みの施術時間 ÷ 休憩を除く全員の勤務時間<br>「—」は勤務枠なし</small>`:''}</div>`;
 }
-
 function drawInsights(){
  const mode=el('spanDays').value, store=el('insStore').value, root=el('metrics');
  const [a,b]=periodRange(mode,periodOffset),n=dayCount(a,b);
@@ -2606,7 +2727,7 @@ function drawInsights(){
    <div class="card"><b>売上推移</b>　<small>${{day:'日別',week:'週別',month:'月別'}[unit]}</small>
    ${trendChart(buckets)}</div>
    <div class="card"><b>契約店別売上</b>${[...stats.shops].sort((a,b)=>b[1]-a[1]).map(([id,v],i)=>line((i+1)+'　'+getStoreName(id),money(v))).join('')||'<p>該当する来店記録はありません</p>'}</div>`+
-   heatCard(rows)+
+   heatCard(rows,a,b,store)+
    distribution('スタッフ別リピート率',[...team.keys()],teams.map(s=>s.rate),(v,i)=>Math.round(v)+'%（'+teams[i].repeat+'/'+teams[i].clients+'）');
 }
 function shiftDay(n){
@@ -2623,8 +2744,8 @@ function daily(day=when()){
   state.days??={};
   return state.days[day]??={shifts:[],blocks:[],holiday:''};
 }
-function shiftOf(staff,day=when()){
-  return daily(day).shifts.find(s=>s.staff===staff)||{staff,on:true,start:'16:00',end:'22:00',memo:''};
+function shiftOf(staff,day=when(),d=daily(day)){
+  return d.shifts.find(s=>s.staff===staff)||{staff,on:true,start:'16:00',end:'22:00',memo:''};
 }
 function duty(day=when()){
   return state.staffList.map(s=>shiftOf(s,day)).filter(s=>s.on).concat(Array.from({length:daily(day).extra||0},(_,i)=>shiftOf('フリー枠 '+(i+1),day)));
@@ -2646,10 +2767,8 @@ function saveShift(e){
   });
   for(const s of shifts){
     if(s.on&&s.start>=s.end)return el('shiftError').textContent=s.staff+'の退勤時刻を確認してください';
-    if(activeBooks(when()).some(b=>b.staff===s.staff&&(!s.on||b.start<s.start||mins(b.start)+b.duration>mins(s.end))))
-      return el('shiftError').textContent=s.staff+'の予約が勤務時間外になります。先に移動してください';
   }
-  daily().shifts=shifts;saveState();closeModal('shiftBox');drawCalendar();
+  applyRoster(shifts);
 }
 const overlaps=(a,b)=>mins(a.start)<mins(b.start)+b.duration&&mins(b.start)<mins(a.start)+a.duration;
 const free=s=>/^フリー枠 [1-4]$/.test(s);
@@ -2686,7 +2805,7 @@ function paintBooking(b){
   </svg>`:'';
   const extra=b.fee&&b.fee!==500?Number(b.fee):'';
   const check=b.status==='done'?`<svg class="visitCheck" viewBox="0 0 24 24" role="img" aria-label="来店済み"><path d="M3.5 12.5 9 18 20.5 5.5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`:'';
-  return `<small><span>${safe(name)}</span><i class="cardMeta">${extra}</i>${star}</small>
+  return `<small><span>${safe(name)}</span><i class="cardMeta">${extra}${b.seriesId?"↻":""}</i>${star}</small>
     <span class="cardName"><b>${check}${safe(c?.name)}</b></span>
     ${b.duration>=30?'<small class="cardService"><span>'+safe(b.service)+' '+b.duration+'分</span></small>':''}`;
 }
@@ -2736,10 +2855,212 @@ function tapEmpty(j,r){
   if(picked>=0)return propose(-1,j,r);
   resetPick();editSlot(-1,j,r);
 }
-function problem(b,others,allowTwo=false){
-  const s=shiftOf(b.staff,b.day);
-  if(!duty(b.day).some(x=>x.staff===b.staff)||!times.includes(b.start)||b.start<s.start||mins(b.start)+b.duration>mins(s.end))return '勤務時間または予約表の範囲外です';
-  if(daily(b.day).blocks.some(x=>x.staff===b.staff&&overlaps(x,b)))return '休憩枠と重なっています';
+// Repeated reservations are ordinary bookings. Only the renewal template is shared.
+const monthLimit=d=>monthStart(d,1).slice(0,8)+String(Math.min(+d.slice(-2),+plusDay(monthStart(d,2),-1).slice(-2))).padStart(2,'0');
+const weekNames='日月火水木金土';
+const weekday=d=>parseLocalDate(d).getDay();
+const shortDate=d=>+d.slice(5,7)+'/'+(+d.slice(-2))+'（'+weekNames[weekday(d)]+'）';
+const blankDay=()=>({shifts:[],blocks:[],holiday:''});
+function assigned(b,staff){
+  const next={...b,staff};
+  if(b.preferredStaff)next.fee=staff===b.preferredStaff&&feeEligible(b.service)?b.preferredFee:0;
+  return next;
+}
+function freePlace(b,others,d){
+  for(let n=1;n<=4;n++){
+    const slot=assigned(b,'フリー枠 '+n);
+    if(!problem(slot,others,true,{...d,extra:4}))return slot;
+  }
+}
+function saveSchedule(next,action,detail){
+  const before=state;
+  try{
+    state={...before,...next,audit:[...(before.audit||[])]};
+    logEvent(action,detail);
+    localStorage.setItem(STORAGE_KEY,packState(state));
+    clearMove();return true;
+  }catch{state=before;showToast('保存できません。空き容量を確認してください');return false}
+}
+function applyRoster(shifts){
+  const day=when(),d={...daily(),shifts},moves=new Map(),rows=activeBooks(day);
+  for(const b of rows){
+    const s=shifts.find(x=>x.staff===b.staff);
+    if(!s||s.on&&b.start>=s.start&&mins(b.start)+b.duration<=mins(s.end))continue;
+    if(b.status!=='open')return el('shiftError').textContent=s.staff+'の来店済みの予約が勤務時間外になります';
+    const next=freePlace({...b,preferredStaff:b.preferredStaff||b.staff,preferredFee:b.preferredFee??b.fee??0},rows.filter(x=>x!==b).concat([...moves.values()]),d);
+    if(!next)return el('shiftError').textContent=b.start+' フリー枠に空きがありません。先に予約を移動してください';
+    d.extra=Math.max(d.extra||0,+next.staff.slice(-1));moves.set(b,next);
+  }
+  if(!saveSchedule({days:{...state.days,[day]:d},bookings:(state.bookings||[]).map(b=>moves.get(b)||b)},'シフト変更',day+' フリー枠へ '+moves.size+'件'))return;
+  closeModal('shiftBox');drawCalendar();
+  if(moves.size)showToast(moves.size+'件を同時刻のフリー枠に移しました');
+}
+function showPlans(c){
+  const box=el('plans');
+  box.innerHTML='<button class="btn btn-outline" onclick="startRepeat()">＋ 次回・定期予約</button>';
+  (state.series||[]).forEach((s,i)=>{
+    if(s.client!==c.id||s.ended)return;
+    const soon=plusDay(s.end,-7)<=todayStr();
+    box.insertAdjacentHTML('beforeend',`<div class="renew"><b>↻ ${safe(s.start)}　${safe(s.staff)}　${safe(s.service)}</b><br>
+      ${s.week.map(n=>weekNames[n]).join('・')}　${safe(s.end)}まで
+      ${soon?'<strong>'+(s.end<todayStr()?'期間終了':'まもなく終了')+'</strong>':''}
+      <div class="rpRow">${s.end<monthLimit(todayStr())?'<button class="step" onclick="startRepeat(null,false,null,'+i+')">1ヶ月先まで延長</button>':''}
+      <button class="step" onclick="stopPlan(${i})">終了する</button></div></div>`);
+  });
+}
+function stopPlan(i){
+  openConfirm('定期予約を終了','登録済みの予約は残し、延長の案内を終了しますか？',()=>{
+    const series=state.series.map((s,j)=>j===i?{...s,ended:true}:s);
+    if(saveSchedule({series},'定期予約終了',series[i].id))renderDetail();
+  });
+}
+function cancelSeries(i){
+  const b=state.bookings[i];
+  if(!b?.seriesId||b.status!=='open')return;
+  const targets=state.bookings.filter(x=>x.seriesId===b.seriesId&&x.day>=b.day&&x.status==='open');
+  closeModal('ticket');
+  openConfirm('この日以降の予約取消',shortDate(b.day)+'以降の同じグループの未来店予約 '+targets.length+'件を取り消し、延長も終了しますか？',()=>{
+    const bookings=state.bookings.map(x=>targets.includes(x)&&x.status==='open'?{...x,status:'cancel'}:x);
+    const series=(state.series||[]).map(s=>s.id===b.seriesId?{...s,ended:true}:s);
+    if(saveSchedule({bookings,series},'以降の予約取消',b.day+' '+targets.length+'件'))drawCalendar();
+  });
+}
+let rp;
+function startRepeat(source=null,tomorrow=false,guest=null,renew=-1,fromSlot=false){
+  const plan=state.series?.[renew],b=plan||source,c=guest||clientFor(b?.client||selectedCustomerId);
+  if(!c)return;
+  const store=getStore(c.storeId),today=todayStr(),limit=monthLimit(today);
+  const first=plan&&plan.end>=today?plusDay(plan.end,1):fromSlot?b.day:plusDay(source&&source.day>today?source.day:today,1);
+  if(first>limit||first<today)return showToast('本日から '+shortDate(limit)+' までの日付を選んでください');
+  const staff=b?.preferredStaff||b?.staff||c.shimei||'フリー枠 1';
+  const days=[];
+  for(let d=first;d<=limit;d=plusDay(d,1))days.push(d);
+  rp={snapshot:localStorage.getItem(STORAGE_KEY),first,limit,days,guest,c,renew,fromSlot,source,dates:new Set([first]),week:new Set(plan?.week||[0,1,2,3,4,5,6]),fixed:!!plan||!source};
+  if(fromSlot){
+    const mode=el('rpMode').selectedIndex;
+    if(mode===1&&days.length>1)rp.dates.add(days[1]);
+    rp.fixed=mode===3;
+  }
+  el('rpOne').textContent=fromSlot||plan?'初日のみ':first===todayStr(1)?'明日':'翌日';
+  el('rpClient').textContent=c.name+' ・ '+getStoreName(c.storeId);
+  el('rpStaff').replaceChildren(...[...state.staffList,'フリー枠 1'].map(x=>new Option(free(x)?'フリー':x,x)));
+  el('rpStaff').value=free(staff)?'フリー枠 1':staff;
+  el('rpStart').innerHTML=options(times,b?.start||'18:00');
+  for(const [key,id] of Object.entries({service:'service',duration:'duration',pay:'payment',feePay:'feePay'})){
+    const field=el('rp'+key);
+    field.innerHTML=id==='duration'?[10,15,20,30,40,50,60,90,120].map(n=>'<option value="'+n+'">'+n+'分</option>').join(''):key==='service'?el(id).innerHTML:Object.entries(payName).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('');
+  }
+  el('rpservice').value=b?.service||'セット';el('rpduration').value=b?.duration||10;
+  el('rpPrice').value=b?.price??store?.defaultPrice??2000;
+  el('rpFee').value=b?.preferredFee??b?.fee??(c.shimei===staff?store?.defaultNomFee||0:0);
+  el('rppay').value=b?.pay||store?.defaultPay||'cash';el('rpfeePay').value=b?.feePay||store?.defaultNomPay||'cash';
+  el('rpNote').value=b?.note||'';
+  el('rpEnd').min=first;el('rpEnd').max=limit;el('rpEnd').value=limit;
+  el('rpTitle').textContent=plan?'定期予約を延長':tomorrow?shortDate(first)+'の予約':'次回・複数日予約';
+  el('rpFixed').checked=rp.fixed;el('rpFixed').disabled=!!plan;
+  el('rpBox').classList.add('show');el('rpScroll').scrollTop=0;
+  el('rpDetails').open=!source&&!plan||!el('rpStaff').value;
+  previewRepeat();
+}
+function presetRepeat(n){
+  const r=rp;
+  const end=n===0?plusDay(monthStart(r.first,1),-1):n===31?r.limit:plusDay(r.first,n-1);
+  el('rpEnd').value=end>r.limit?r.limit:end;
+  r.dates=new Set(r.days.filter(d=>d<=end));previewRepeat();
+}
+function toggleRepeat(i){
+  const set=rp.fixed?rp.week:rp.dates,key=rp.fixed?i:rp.days[i];
+  if(set.has(key))set.delete(key);else set.add(key);
+  previewRepeat();
+}
+function repeatInput(e){
+  const id=e.target.id,s=el('rpservice').value,staff=el('rpStaff').value,store=getStore(rp.c.storeId);
+  if(id==='rpservice'){
+    el('rpduration').value=s==='メイク'?30:10;
+    el('rppay').value=(s==='美容メニュー'?store?.defaultBeautyPay:store?.defaultPay)||'cash';
+  }
+  if(id==='rpStaff'||id==='rpservice')el('rpFee').value=feeEligible(s)&&staff===rp.c.shimei?store?.defaultNomFee||0:0;
+  previewRepeat();
+}
+function repeatCandidate(){
+  const {c,first,limit,dates,days,week,fixed,renew}=rp;
+  const end=el('rpEnd').value;
+  const selected=fixed?days.filter(d=>d<=end&&week.has(weekday(d))):[...dates].sort();
+  const staff=el('rpStaff').value,service=el('rpservice').value;
+  const t={client:c.id,staff,start:el('rpStart').value,duration:+el('rpduration').value,service,price:el('rpPrice').valueAsNumber,fee:el('rpFee').valueAsNumber,pay:el('rppay').value,feePay:el('rpfeePay').value,note:el('rpNote').value,via:customerRoute(c,rp.source?.via),status:'open'};
+  if(!service||!t.duration||!t.start||!staff||!validAmount(t.price)||!validAmount(t.fee)||!t.pay||!t.feePay)return {error:'担当・料金・支払方法を確認してください'};
+  if(nonContract(c.storeId)&&(t.pay==='receivable'||t.fee&&t.feePay==='receivable'))return {error:'一般・HPBは売掛を選べません'};
+  if(service==='美容メニュー'&&salonCheck(c.storeId,t.pay,t.fee))return {error:'美容は契約店の売掛のみです'};
+  if(fixed&&(end<first||end>limit||!end))return {error:'終了日を確認してください'};
+  if(!selected.length)return {error:'日付または曜日を選択してください'};
+  if(mins(t.start)+t.duration>1320)return {error:'22時までに終了する時間を選択してください'};
+  const byDay=new Map(selected.map(d=>[d,[]])),plan=state.series?.[renew],used=new Set();
+  for(const x of state.bookings||[]){
+    if(x.status!=='cancel')byDay.get(x.day)?.push(x);
+    if(plan&&x.seriesId===plan.id)used.add(x.sourceDay);
+  }
+  const rows=[],issues=[],waiting=[];
+  for(const day of selected){
+    const others=byDay.get(day),d=state.days?.[day]||blankDay();
+    let b={...t,day,sourceDay:day,preferredStaff:staff,preferredFee:t.fee};
+    if(used.has(day)||others.some(x=>x.client===t.client&&(x.service===service||overlaps(x,b)))){
+      issues.push([day,'予約済み']);continue;
+    }
+    if(free(staff)||problem(b,others,false,d)){
+      b=freePlace(b,others,d);
+      if(!b){issues.push([day,'満枠']);continue}
+      waiting.push(day);
+    }
+    rows.push(b);
+  }
+  return {rows,issues,waiting,t,end,plan};
+}
+function previewRepeat(){
+  const r=rp;r.fixed=el('rpFixed').checked;
+  el('rpEndLine').hidden=!r.fixed;
+  el('rpFee').disabled=free(el('rpStaff').value)||!feeEligible(el('rpservice').value);
+  if(el('rpFee').disabled)el('rpFee').value=0;
+  const result=repeatCandidate(),{error,issues=[],rows=[],waiting=[]}=result;
+  el('rpSummary').textContent=el('rpStart').value+'　'+(free(el('rpStaff').value)?'フリー':el('rpStaff').value)+'　'+el('rpservice').value+' '+el('rpduration').value+'分　'+money(+el('rpPrice').value+ +el('rpFee').value);
+  const labels=[...weekNames].map((n,i)=>r.fixed?`<button type="button" aria-pressed="${r.week.has(i)}" onclick="toggleRepeat(${i})">${n}</button>`:'<span>'+n+'</span>');
+  if(!r.fixed){
+    for(let i=0;i<weekday(r.first);i++)labels.push('<span></span>');
+    r.days.forEach((d,i)=>labels.push(`<button type="button" aria-label="${shortDate(d)}" aria-pressed="${r.dates.has(d)}" onclick="toggleRepeat(${i})">${i===0||d.endsWith('01')?shortDate(d).split('（')[0]:+d.slice(-2)}</button>`));
+  }
+  el('rpDates').innerHTML=labels.join('');
+  el('rpRange').textContent=shortDate(r.first)+' 〜 '+shortDate(r.fixed&&el('rpEnd').value||r.limit)+' ・ シフト未設定日は仮配置';
+  el('rpStatus').textContent=error||'担当 '+(rows.length-waiting.length)+'件　フリー '+waiting.length+'件　除外 '+issues.length+'件';
+  el('rpExceptions').innerHTML=(waiting.length?'フリー枠（要調整・指名料なし）<br>'+waiting.map(shortDate).join('、')+'<br>':'')+issues.map(([d,v])=>shortDate(d)+' '+v).join('、');
+  el('rpSubmit').disabled=!rows.length;
+  el('rpSubmit').textContent=rows.length+'件を'+(r.renew>=0?'延長':'予約');
+  return result;
+}
+function commitRepeat(e){
+  e.preventDefault();
+  if(!rp||localStorage.getItem(STORAGE_KEY)!==rp.snapshot)return showToast('別の画面で変更されました。再読み込みしてください');
+  const {rows,t,plan,end}=previewRepeat();
+  if(!rows?.length)return;
+  const id=plan?.id||uid(),days={...state.days},series=[...(state.series||[])];
+  for(const b of rows){
+    b.id=uid();b.seriesId=id;
+    if(free(b.staff)){
+      const d=days[b.day]||blankDay();
+      days[b.day]={...d,extra:Math.max(d.extra||0,+b.staff.slice(-1))};
+    }
+  }
+  if(rp.fixed)series[plan?rp.renew:series.length]={...t,id,end,week:[...rp.week].sort()};
+  const customers=rp.guest?[rp.guest,...state.customers]:state.customers;
+  if(!saveSchedule({days,series,customers,bookings:[...(state.bookings||[]),...rows]},'複数日予約',rp.c.name+' '+rows.length+'件 '+id))return;
+  for(const box of ['rpBox','slotBox','ticket'])closeModal(box);
+  if(!rp.source)renderDetail();
+  else{if(rp.fromSlot)el('bookDate').value=rows[0].day;drawCalendar()}
+  showToast(rows.length+'件を予約しました');rp=null;
+}
+function problem(b,others,allowTwo=false,d=state.days?.[b.day]||blankDay()){
+  const s=shiftOf(b.staff,b.day,d);
+  const present=free(b.staff)?+b.staff.slice(-1)<=(d.extra||0):state.staffList.includes(b.staff);
+  if(!present||!s.on||!times.includes(b.start)||b.start<s.start||mins(b.start)+b.duration>mins(s.end))return '勤務時間または予約表の範囲外です';
+  if(d.blocks.some(x=>x.staff===b.staff&&overlaps(x,b)))return '休憩枠と重なっています';
   const collisions=others.filter(x=>overlaps(x,b));
   if(b.client&&collisions.some(x=>x.client===b.client))return '同じ顧客の時間が重なっています';
   const same=collisions.filter(x=>x.staff===b.staff);
@@ -2756,7 +3077,7 @@ function propose(target,col,row){
   if(!a||a.status!=='open')return resetPick();
   if(b?.status==='done'){resetPick();return showToast('来店済みの予約は交換できません')}
   const dest=b||{staff:duty()[col].staff,start:times[row]};
-  const change=(from,to)=>({...from,staff:to.staff,start:to.start});
+  const change=(from,to)=>assigned({...from,start:to.start},to.staff);
   const p=change(a,dest),q=b&&change(b,a);
   if(a.staff===dest.staff&&a.start===dest.start)return resetPick();
   const stack=!!b&&el('stackMode').getAttribute('aria-pressed')==='true';
@@ -2927,11 +3248,14 @@ function ticket(i){
     ${b.note?`<p class="note">${safe(b.note)}</p>`:''}`;
   if(!fee&&b.fee&&feeEligible(b.service))el('ticketInfo').insertAdjacentHTML('beforeend','<small>指名料は同日の別施術に計上済みです。</small>');
   if(done)el('ticketInfo').append(startEditor(b));
+  if(b.preferredStaff&&b.staff!==b.preferredStaff&&!free(b.preferredStaff))el('ticketInfo').insertAdjacentHTML('beforeend','<small>希望担当 '+safe(b.preferredStaff)+' ・ 現在は指名料なし</small>');
   el('ticketButtons').innerHTML=(done?
     `<div class="visitRow"><b>✓ 来店済</b><button class="btn undoVisit" onclick="undoHistory(state.bookings[${i}].historyId,state.bookings[${i}])">来店を取り消す</button></div>`:
     `<button class="btn btn-primary" onclick="arrive(${i})">来店済にする　${money((b.price||0)+(fee||0))}</button>`)+
     `<button class="btn btn-outline" onclick="closeModal('ticket');openDetail(state.bookings[${i}].client)">顧客情報・履歴</button>`+
-    (done?'':`<button class="btn cancelBooking" onclick="cancelSlot(${i})">予約取消</button>`);
+    `<div class="rpRow"><button class="btn btn-outline" onclick="startRepeat(state.bookings[${i}],true)">${b.day<=todayStr()?'明日':'翌日'}も同じ時間</button><button class="btn btn-outline" onclick="startRepeat(state.bookings[${i}])">次回・複数日予約</button></div>`+
+    (!done&&b.seriesId?`<button class="btn cancelBooking" onclick="cancelSeries(${i})">この日以降を取消</button>`:'')+
+    (done?'':`<button class="btn cancelBooking" onclick="cancelSlot(${i})">${b.seriesId?"この日のみ取消":"予約取消"}</button>`);
   el('ticket').classList.add('show');
   el('ticket').querySelector('.modal').scrollTop=0;
 }
@@ -2947,6 +3271,12 @@ function filterClients(selected=''){
 }
 function changeOperator(){
  const b=state.bookings?.[slotIndex],c=clientFor(el('bookClient').value),staff=el('bookStaff').value;
+ if(b?.preferredStaff&&b.client===c?.id){
+   el('fee').value=assigned({...b,service:el('service').value},staff).fee;
+   el('fee').disabled=staff!==b.preferredStaff||!feeEligible(el('service').value);
+   el('slotError').textContent=staff!==b.preferredStaff?'希望担当以外は指名料なしで登録します':'';
+   return;
+ }
  if(b&&b.fee&&b.staff!==staff){el('slotError').textContent='指名先が変わります。指名料と支払いを確認してください';if(free(staff))el('fee').value=0}
  else el('fee').value=feeEligible(el('service').value)&&c?.shimei===staff?getStore(c.storeId)?.defaultNomFee||0:0;
 }
@@ -2964,6 +3294,7 @@ function editSlot(i,j,r){
   if(i>=0&&state.bookings[i]?.status!=='open')return;
   slotIndex=i;closeModal('ticket');
   const b=state.bookings?.[i];
+  el('rpMode').hidden=!!b;el('rpMode').selectedIndex=0;el('slotSave').textContent='予約を保存';
   el('slotTitle').textContent=b?'予約変更':'新規予約';
   el('bookSearch').value=el('guest').value=el('bookNote').value=el('slotError').textContent='';
   el('bookStaff').replaceChildren(...duty(b?.day||when()).map(s=>new Option(s.staff,s.staff)));
@@ -2986,6 +3317,7 @@ function editSlot(i,j,r){
     el('bookNote').value=b.note||'';
     if(b.service){el('charge').value=b.price;el('fee').value=b.fee;el('payment').value=b.pay;el('feePay').value=b.feePay}
   }
+  if(b?.preferredStaff&&b.staff!==b.preferredStaff)el('fee').disabled=true;
   el('blockSlot').style.display=b?'none':'';
   el('slotBox').classList.add('show');el('slotBox').querySelector('form').scrollTop=0;
 }
@@ -2998,6 +3330,13 @@ function saveSlot(e,block=false){
   b.via=customerRoute({storeId},list[slotIndex]?.client===b.client?list[slotIndex].via:'');
   if(b.service==='その他')b.fee=0;
   if(block)b.client='';
+  const old=list[slotIndex],mode=!block&&slotIndex<0?el('rpMode').selectedIndex:0;
+  if(old&&old.client===b.client&&old.preferredStaff){
+    b.preferredStaff=old.preferredStaff;b.preferredFee=old.preferredFee;
+    if(old.seriesId){b.seriesId=old.seriesId;b.sourceDay=old.sourceDay}
+    if(b.staff===old.staff&&b.staff===b.preferredStaff&&feeEligible(b.service))b.preferredFee=b.fee;
+    Object.assign(b,assigned(b,b.staff));
+  }
   if(!block&&b.service==='美容メニュー'){
     const reason=salonCheck(clientFor(b.client)?.storeId||el('guestStore').value,b.pay,b.fee);
     if(reason)return el('slotError').textContent=reason;
@@ -3005,7 +3344,7 @@ function saveSlot(e,block=false){
   if(!block&&b.fee&&free(b.staff))return el('slotError').textContent='指名予約は担当者を選んでください';
   if(!block&&nonContract(storeId)&&(b.pay==='receivable'||b.fee&&b.feePay==='receivable'))return el('slotError').textContent='一般・HPBは売掛を選べません';
   if(!b.day)return el('slotError').textContent='日付を入力してください';
-  const err=conflict(b,list[slotIndex]);
+  const err=mode?'':conflict(b,old);
   if(err)return el('slotError').textContent=err;
   if(block)daily(b.day).blocks.push({staff:b.staff,start:b.start,duration:b.duration});
   else{
@@ -3013,13 +3352,16 @@ function saveSlot(e,block=false){
     if(slotIndex>=0&&list[slotIndex].staff!==b.staff&&list[slotIndex].fee&&!e?.confirmed){
       openConfirm('担当者の変更',b.staff+'　指名料 '+money(b.fee)+' で登録しますか？',()=>saveSlot({confirmed:true,preventDefault(){}}));return;
     }
+    let guest;
     if(b.client==='new'){
       const name=el('guest').value.trim(), storeId=el('guestStore').value;
       if(!name||/[<>"']/.test(name)||!storeId)return el('slotError').textContent='名前と契約店を確認してください';
       if(state.customers.some(c=>c.name===name&&c.storeId===storeId))return el('slotError').textContent='同じ契約店に同名の顧客がいます。顧客を選択してください';
       b.client='c_'+Date.now();
-      state.customers.unshift({id:b.client,name,storeId,kana:'',stamps:0,freeCutStock:0,shimei:''});
+      guest={id:b.client,name,storeId,kana:'',stamps:0,freeCutStock:0,shimei:''};
     }
+    if(mode)return startRepeat(b,false,guest,-1,true);
+    if(guest)state.customers.unshift(guest);
     if(slotIndex>=0)logEvent('予約変更',brief(list[slotIndex])+' → '+brief(b));
     list[slotIndex<0?list.length:slotIndex]=b;
   }
@@ -3237,15 +3579,9 @@ function buildDraft(slots,ids){
     }
     for(const c of waiting){
       if(available.length){put(c,0);continue}
-      let placed=false;
-      for(let n=1;n<=4;n++){
-        const staff='フリー枠 '+n,b=draftRow(c,start,staff);
-        const shift=shiftOf(staff);
-        if(!shift.on||start<shift.start||start>=shift.end||daily().blocks.some(x=>x.staff===staff&&overlaps(x,b)))continue;
-        if(existing.concat(plan).filter(x=>x.staff===staff&&overlaps(x,b)).length>=2)continue;
-        extra=Math.max(extra,n);plan.push(b);placed=true;break;
-      }
-      if(!placed)return {error:start+' のフリー枠も満枠です'};
+      const placed=freePlace(draftRow(c,start,'フリー枠 1'),existing.concat(plan),daily());
+      if(placed){extra=Math.max(extra,+placed.staff.slice(-1));plan.push(placed)}
+      else return {error:start+' のフリー枠も満枠です'};
     }
   }
   return {plan,extra};
@@ -3601,6 +3937,7 @@ function validBackup(x){
   if(!x||!/^\d{4}$/.test(String(x.passcode))||typeof x.passcode!=='string'||!rows(x.customers)||!rows(x.stores)||!rows(x.history)||!Array.isArray(x.staffList))return false;
   const ids=new Set(x.customers.map(c=>c.id));
   if(x.days!==undefined&&(!x.days||typeof x.days!=='object'||Array.isArray(x.days)||!Object.entries(x.days).every(([day,d])=>date(day)&&d&&typeof d.holiday==='string'&&Array.isArray(d.blocks)&&d.blocks.every(b=>b&&times.includes(b.start)&&Number.isFinite(b.duration)&&label(b.staff))&&Array.isArray(d.shifts)&&d.shifts.every(a=>a&&label(a.staff)&&times.includes(a.start)&&[...times,'22:00'].includes(a.end)&&typeof a.on==='boolean'))))return false;
+  if(x.series!==undefined&&(!rows(x.series)||!x.series.every(s=>ids.has(s.client)&&date(s.end)&&Array.isArray(s.week)&&s.week.every(n=>Number.isInteger(n)&&n>=0&&n<7)&&label(s.staff)&&times.includes(s.start)&&validAmount(s.price)&&validAmount(s.fee))))return false;
   return x.staffList.every(label)&&x.stores.every(s=>label(s.name))&&x.customers.every(c=>label(c.name)&&Number.isInteger(c.stamps)&&c.stamps>=0)
     && x.history.every(h=>ids.has(h.customerId)&&date(h.date)&&Number.isFinite(h.price)&&Number.isFinite(h.nomFee??0))
     && (x.bookings===undefined||Array.isArray(x.bookings)&&x.bookings.every(b=>b&&ids.has(b.client)&&label(b.staff)&&date(b.day)&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(b.start)&&[10,15,20,30,40,50,60,90,120].includes(b.duration)&&(b.service===undefined||(['セット','メイク','美容メニュー','その他'].includes(b.service)&&Number.isFinite(b.price)&&Number.isFinite(b.fee)&&Object.hasOwn(payName,b.pay)&&Object.hasOwn(payName,b.feePay)))&&['open','done','cancel'].includes(b.status)))
