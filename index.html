@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ANKH TEST 23 | 公開デモ</title>
+  <meta name="ankh-release" content="demo-24">
+  <title>ANKH TEST 24 | 公開デモ</title>
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="ANKH TEST">
   <meta name="mobile-web-app-capable" content="yes">
@@ -794,7 +795,7 @@ body:has(#castPanel.show){overflow:hidden}
     <div class="lock-sub">HAIR &amp; MAKE</div>
     <div class="lock-divider"></div>
     <div class="lock-prompt">公開デモ｜実際の顧客情報は入力しないでください</div>
-    <div class="lock-demo-pill">テスト23 ・ 体験用番号 1234</div>
+    <div class="lock-demo-pill">テスト24 ・ 体験用番号 1234</div>
     <div class="pin-dots" id="pinDots">
       <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
     </div>
@@ -1014,14 +1015,26 @@ body:has(#castPanel.show){overflow:hidden}
           <button class="btn btn-primary" onclick="exportBackupJson()">バックアップを保存（JSON書き出し）</button>
           <button class="btn btn-outline" onclick="previousBackup()">直前の復元・初期化を取り消す</button>
           <small>公開デモ専用・ブラウザ内保存。実在の顧客情報や認証情報は入力しないでください。</small>
-          <button class="btn btn-outline" onclick="reloadLatestVersion()">最新版を再読み込み（データ保持）</button>
           <button class="btn btn-outline" onclick="openPinConfirm('reset')">半年分のサンプルで初期化（平均120名／日）</button>
           <button class="btn btn-danger" onclick="openPinConfirm('wipe')">全顧客データを消去（0件にする）</button>
         </div>
       </div>
-      <div style="text-align:center; font-size:12px; color:var(--text-sub); margin-top:8px;">Version <span id="appVersionText">V2.9</span></div>
+      <div class="card" style="text-align:center">
+        <strong id="appVersionText"></strong>
+        <button class="btn btn-outline" id="checkRelease" style="margin-top:12px;width:100%">最新版を確認</button>
+        <div id="releaseStatus" role="status" style="font-size:13px;margin-top:6px"></div>
+      </div>
     </section>
   </main>
+  <dialog id="updateDialog" aria-labelledby="updateTitle" style="margin:auto;border:0;border-radius:20px;padding:22px;width:min(360px,90vw);color:var(--navy);text-align:center">
+    <strong id="updateTitle">新しいバージョンがあります</strong>
+    <div id="releaseChange" style="margin:12px 0;font-weight:bold"></div>
+    <p id="releaseNote" role="status" style="font-size:14px;line-height:1.6;text-align:left"></p>
+    <div style="display:flex;gap:10px;margin-top:18px">
+      <button class="btn btn-outline" style="flex:1" id="laterRelease" autofocus>あとで</button>
+      <button class="btn btn-primary" style="flex:1" id="applyRelease">更新する</button>
+    </div>
+  </dialog>
 
   <div id="bulkActionBar">
     <button class="bulk-confirm-btn" onclick="submitBulkVisits()">決定</button>
@@ -1463,7 +1476,7 @@ body:has(#castPanel.show){overflow:hidden}
           document.getElementById('lockScreen').classList.add('hidden');
           pinInput = ''; updatePinDots();
           document.getElementById('lockError').textContent = '';
-          initApp();
+          initApp();window.dispatchEvent(new Event('ankh-unlocked'));
         } else {
           document.getElementById('lockError').textContent = 'パスコードが違います';
           setTimeout(() => { pinInput = ''; updatePinDots(); }, 400);
@@ -2541,13 +2554,73 @@ function reviewCancel(mode,rows){
 
     let pendingBackupData = null;
 
-    function reloadLatestVersion() {
-      if (location.protocol === 'about:' || location.origin === 'null' || !location.pathname || location.href.startsWith('data:') || location.href.startsWith('blob:')) {
-        showToast('プレビュー環境では再読み込みできません。GitHub Pages上で動作します');
-        return;
+    // 同じ配信元のバージョンだけを確認。業務データは送信しない。
+    function setupUpdates(){
+      const meta=document.querySelector('meta[name="ankh-release"]');
+      const [channel,build]=meta.content.split('-'), current=Number(build);
+      const dialog=el('updateDialog'), button=el('checkRelease'), apply=el('applyRelease');
+      const status=el('releaseStatus'), note=el('releaseNote');
+      el('appVersionText').textContent='テスト '+current;
+      let latest=current, postponed=0, checking=null, touching=false;
+      function offer(manual=false){
+        if(latest<=current||dialog.open||document.hidden||!el('lockScreen').classList.contains('hidden'))return;
+        if(!manual&&(postponed>=latest||touching||arrivalMode||document.querySelector('.modal-backdrop.show, input:focus, textarea:focus, select:focus, [contenteditable]:focus')))return;
+        el('releaseChange').textContent='テスト '+current+' → '+latest;
+        note.textContent='保存済みの予約・顧客・売上は引き継がれます。入力途中の内容は保存してから更新してください。';
+        dialog.showModal();
       }
-      const base = location.origin + location.pathname;
-      location.replace(base + '?v=' + Date.now());
+      async function read(url,json){
+        const control=new AbortController(),timer=setTimeout(()=>control.abort(),8000);
+        try{
+          const response=await fetch(url,{cache:'no-store',mode:'same-origin',redirect:'error',signal:control.signal,referrerPolicy:'no-referrer'});
+          if(!response.ok)throw Error();
+          return await (json?response.json():response.text());
+        }finally{clearTimeout(timer)}
+      }
+      async function check(manual=false){
+        if(dialog.open)return;
+        if(!/^https?:$/.test(location.protocol)){
+          if(manual)status.textContent='Web版で更新を確認できます。';
+          return;
+        }
+        if(manual)status.textContent='確認中…';
+        button.disabled=manual;
+        try{
+          checking??=read(new URL('version.json?t='+Date.now(),location.href),true);
+          const info=await checking;
+          if(info.channel!==channel||!Number.isSafeInteger(info.version)||info.version<current)throw Error();
+          latest=info.version;
+          status.textContent=latest>current?'テスト '+latest+' が利用できます。':manual?'最新版です。':'';
+          offer(manual);
+        }catch{
+          status.textContent='更新を確認できませんでした。通信環境を確認して再試行してください。';
+        }finally{checking=null;button.disabled=false}
+      }
+      dialog.onclose=()=>{postponed=latest};
+      dialog.oncancel=e=>{if(apply.disabled)e.preventDefault()};
+      el('laterRelease').onclick=()=>dialog.close();
+      apply.onclick=async()=>{
+        const target=new URL(location.href);
+        target.searchParams.set('v',latest+'-'+Date.now());
+        apply.disabled=el('laterRelease').disabled=true;
+        note.textContent='更新ファイルを確認しています…';
+        try{
+          const html=await read(target,false);
+          if(!html.includes('<meta name="ankh-release" content="'+channel+'-'+latest+'">')||!html.trimEnd().endsWith('</html>'))throw Error();
+          location.replace(target.href);
+        }catch{
+          note.textContent='更新ファイルを取得できませんでした。時間をおいて再試行してください。';
+          apply.disabled=el('laterRelease').disabled=false;
+        }
+      };
+      button.onclick=()=>check(true);
+      document.addEventListener('pointerdown',()=>{touching=true},true);
+      for(const event of ['pointerup','pointercancel'])document.addEventListener(event,()=>{touching=false},true);
+      document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+      window.addEventListener('pageshow',e=>{if(e.persisted)check()});
+      window.addEventListener('online',()=>check());
+      window.addEventListener('ankh-unlocked',()=>offer());
+      check();
     }
 
     function syncReportDatePicker() {
@@ -2901,6 +2974,10 @@ const staffInk=name=>{
  const color=state.staffColors[name];
  return isHexColor(color)?color:({blue:'#2563EB',gold:'#CA8A04',rose:'#E11D48',purple:'#9333EA',orange:'#EA580C',teal:'#0D9488',black:'#1E293B'})[color]||'#334155';
 };
+function headerStar(name){
+  if(free(name))return '';
+  return `<svg class="staffStar" aria-hidden="true" width="1em" height="1em" style="vertical-align:-.1em;margin-right:.22em" viewBox="0 0 24 24" fill="${staffInk(name)}" stroke="white" stroke-width="1.4" stroke-linejoin="round"><path d="M12 1.7 15 8.4 22.4 9.2 16.9 14.2 18.4 21.5 12 17.8 5.6 21.5 7.1 14.2 1.6 9.2 9 8.4Z"/></svg>`;
+}
 function paintBooking(b){
   const c=clientFor(b.client),s=getStore(c?.storeId);
   const name=s?.alias||getStoreName(c?.storeId);
@@ -3327,7 +3404,7 @@ function drawCalendar(){
     }
   }
   const shown=new Set();
-  let html='<div class="head">時刻</div>'+staff.map(s=>`<button class="head ${free(s.staff)?'freeHead':''}" onclick="editShift()"><b>${safe(s.staff)}</b><small>${s.start} – ${s.end}</small><small>${safe(s.memo)}</small></button>`).join('');
+  let html='<div class="head">時刻</div>'+staff.map(s=>`<button class="head ${free(s.staff)?'freeHead':''}" onclick="editShift()"><b>${headerStar(s.staff)}${safe(s.staff)}</b><small>${s.start} – ${s.end}</small><small>${safe(s.memo)}</small></button>`).join('');
   times.forEach((time,r)=>{
     const hour=r%6?'':' hour';
     html+=draft?`<button class="clock${hour}" aria-pressed="${draft.slots.some(s=>s.start===time)}" onclick="draftTime(times[${r}])" style="grid-area:${r+2}/1">${time}</button>`:`<div class="clock${hour}" style="grid-area:${r+2}/1">${overview?"<span>"+time+"</span>":time}</div>`;
@@ -4333,6 +4410,7 @@ function exportRows(rows){
       try{window.history.replaceState(window.history.state,'',entry.href)}catch{}
     }
     loadState();
+    setupUpdates();
     window.addEventListener('resize',()=>{if(currentView==='calendar'&&el('calendar').classList.contains('active')&&window.innerWidth!==lastWidth){lastWidth=window.innerWidth;drawCalendar()}});
     let lastWidth=window.innerWidth;
   </script>
