@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ANKH TEST 21 | 公開デモ</title>
+  <title>ANKH TEST 22 | 公開デモ</title>
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
@@ -724,6 +724,67 @@ body:has(#castPanel.show){overflow:hidden}
 .renew strong{display:block}
 #plans{margin-bottom:12px}
 #slotBox #rpMode{margin-top:6px}
+#tabletScale{display:none}
+@media (min-width:700px) and (min-height:540px){
+ main.container:has(#viewReport.active,#insights.active){max-width:1060px;padding:18px 22px}
+ #viewReport .report-cat-tab,#viewReport .seg-btn,#metrics .metricsGrid button,.heat16 button{font-size:16px}
+ #metrics .line,#metrics button.revenue{font-size:16px}
+ #metrics .heat16{padding:18px}
+ main.container:has(#calendar.active){padding:0 12px}
+ #calendar.active{gap:6px;padding-bottom:6px}
+ #calendar .daybar{padding-top:8px}
+ #calendar #bookDate{width:158px;font-size:18px}
+ #calendar .daybar .step,#calendar .footDay .step{min-height:42px;min-width:44px;font-size:15px}
+ #calendar .daybar .step[aria-label]{font-size:22px}
+ #calendar .daybar .step:last-child{margin-left:2px}
+ #zoom{display:none}
+ #tabletScale{display:flex;background:#e9e8e2;border-radius:13px;padding:3px;margin-left:auto;gap:2px}
+ #tabletScale button{font-size:15px;font-weight:650;padding:0 clamp(10px,1.65vw,22px);height:38px;border:0;border-radius:10px;background:transparent;color:#526173}
+ #tabletScale button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #14243724;color:var(--navy)}
+ #calendar .summaryDay,#calendar .footDay,#calendar .footDay .input{font-size:15px}
+ #calendar .summaryDay strong{font-size:16px}
+ #calendar .summaryDay{padding:0 3px}
+ #sheet{border-radius:13px;overflow-anchor:none}
+ #calendar:not(.overview) #board{height:auto}
+ #board .head{line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:15px}
+ #board .head b{font-size:17px}
+ #board .head small{font-size:12px;line-height:14px;max-width:100%}
+ #board .head small:empty{display:none}
+ #board .clock,#board .break,#board .off{font-size:15px}
+ #board .clock.hour{font-size:16px}
+ #board .empty{font-size:20px}
+ #board .ticketCell{padding:0 6px;border-radius:6px;border-bottom-width:2px}
+ #board .ticketCell small:not(.cardService){height:16px;font-size:12px;padding-top:2px}
+ #board .ticketCell .cardName{max-height:42px;margin-block:auto}
+ #board .ticketCell .cardService{height:16px;font-size:12px}
+ #calendar.overview #board{height:100%}
+ #calendar.overview #board .head{gap:1px}
+ #calendar.overview #otherSlots:empty{display:none}
+ #calendar.overview #board .clock{container-type:size}
+ #calendar.overview #board .clock span{font-size:clamp(8px,90cqh,15px)}
+ #calendar.overview #board .ticketCell{min-height:0}
+ @media (orientation:landscape){
+  #calendar.active.overview{gap:3px;padding-bottom:4px}
+  #calendar.overview .daybar{padding-top:4px}
+  #calendar.overview .footDay .step{min-height:36px}
+  #calendar.overview #board .head small{font-size:10px}
+ }
+ #calendar.overview #board .head b{font-size:15px}
+ #calendar.overview #board .head small{font-size:11px;line-height:12px}
+ #calendar.overview #board :is(.clock,.empty,.break,.off){overflow:hidden;line-height:1;font-size:clamp(10px,1.5dvh,14px)}
+ #calendar.overview #board .ticketCell{padding:0 2px;border-radius:4px;border-bottom-width:1px;position:relative;justify-content:center}
+ #calendar.overview #board .ticketCell small:not(.cardService){height:min(100%,16px);position:absolute;inset:0 3px;margin:auto 0;font-size:clamp(8px,1.26dvh,12px);padding:0}
+ #calendar.overview #board .ticketCell small span{max-width:var(--shop-room,26%);font-size:var(--shop-font,9px);text-overflow:clip;letter-spacing:0;font-weight:500}
+ #calendar.overview #board .ticketCell .cardMeta{margin-left:auto}
+ #calendar.overview #board .ticketCell .cardName{width:46%;margin:auto;max-height:30px}
+ #calendar.overview #board .ticketCell .cardService{display:none}
+ #calendar.overview #board .ticketCell.split .cardName{width:60%}
+ #calendar.overview #board .ticketCell.split small{height:min(12px,100%)}
+ #calendar.overview #board .ticketCell.split .cardMeta{margin:0 auto 0 0}
+ #calendar.overview #board .ticketCell.split small span{display:none}
+}
+#board .head.freeHead{background:#346368;border-color:#50797e}
+#board .head.freeHead small{color:white}
 </style>
 </head>
 <body>
@@ -733,7 +794,7 @@ body:has(#castPanel.show){overflow:hidden}
     <div class="lock-sub">HAIR &amp; MAKE</div>
     <div class="lock-divider"></div>
     <div class="lock-prompt">公開デモ｜実際の顧客情報は入力しないでください</div>
-    <div class="lock-demo-pill">テスト21 ・ 体験用番号 1234</div>
+    <div class="lock-demo-pill">テスト22 ・ 体験用番号 1234</div>
     <div class="pin-dots" id="pinDots">
       <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
     </div>
@@ -804,6 +865,11 @@ body:has(#castPanel.show){overflow:hidden}
   <b id="weekday"></b>
   <button class="step" aria-label="翌日" onclick="shiftDay(1)">›</button>
   <button class="step" onclick="shiftDay(0)">今日</button>
+  <div id="tabletScale" role="group" aria-label="予約表の表示サイズ">
+   <button onclick="scaleSchedule('overview')">全体</button>
+   <button onclick="scaleSchedule('normal')">標準</button>
+   <button onclick="scaleSchedule('zoom')">拡大</button>
+  </div>
   <button class="step" id="zoom" onclick="el('calendar').classList.toggle('zoom');drawCalendar()">拡大</button><button class="step" onclick="editShift()">シフト</button>
  </div>
  <div id="pickBar" hidden><strong id="pickName"></strong><button id="stackMode" aria-pressed="false" onclick="this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true')">重ねる</button><button onclick="resetPick()">選択解除</button></div>
@@ -1271,6 +1337,10 @@ body:has(#castPanel.show){overflow:hidden}
           }
         }
         days[day]={shifts,blocks:[],holiday:''};
+        if(!done){
+          days[day].extra=2;
+          bookings.filter(b=>b.day===day&&!b.fee&&b.start<'18:00').filter((b,i,a)=>!i||b.start!==a[i-1].start).slice(0,2).forEach((b,i)=>b.staff='フリー枠 '+(i+1));
+        }
         if(done)Object.assign(days[day],{checks,count:{sales,pouch:20000,counted:20000+sales,cashIn:0,cashOut:0,diff:0,at,memo:'サンプル・照合済み'}});
       }
       return {passcode:'1234',lastStaffName:staffList[0],stores,staffList,staffColors,customers,history,bookings,days};
@@ -1871,6 +1941,45 @@ function cancellationIssue(b,h){
   return lockedVisit(h)?'精算済みのため取消できません':'';
 }
 // 取消対象を除いた履歴だけに指名料とスタンプを引き継ぐ。全件成功時のみ保存。
+// Work in journal order. Undo the customer's subsequent stamps, then replay
+// them without the cancelled stamp. Never roll back a consumed ticket.
+function undoStamp(c,h,journal,wanted,apply){
+  const other=journal.find(x=>!wanted.has(x.id)&&x.date===h.date&&x.type==='hairset'&&getMenuCat(x)==='セット'&&x.stampAdded===false&&eligible(c,x.via));
+  if(other&&lockedVisit(other))return 'スタンプの引継ぎ先が精算済みです';
+  const from=journal.indexOf(h),to=other?journal.indexOf(other):journal.length;
+  if(from<0)return 'スタンプ履歴を確認できません';
+  const later=journal.slice(from+1,to);
+  if(later.some(x=>x.type==='free_cut'))return '後に無料チケットの利用があります';
+  if(other){
+    if(later.some(hasStamp))return 'スタンプの引継ぎ順を確認してください';
+    if(apply){other.stampAdded=true;other.achievedFreeCut=!!h.achievedFreeCut}
+    return '';
+  }
+  let stamps=c.stamps,stock=c.freeCutStock;
+  const sequence=[h,...later.filter(hasStamp)];
+  for(let i=sequence.length-1;i>=0;i--){
+    if(sequence[i].achievedFreeCut){
+      if(stock<1)return '獲得したチケットが使用済みです';
+      if(stamps!==0)return 'スタンプ残高を確認してください';
+      stock--;stamps=19;
+    }else{
+      if(stamps<1)return 'スタンプ残高を確認してください';
+      stamps--;
+    }
+  }
+  for(const next of sequence.slice(1)){
+    const earned=++stamps===20;
+    if(earned){stamps=0;stock++}
+    if(apply)next.achievedFreeCut=earned;
+  }
+  if(apply){c.stamps=stamps;c.freeCutStock=stock}
+  return '';
+}
+function visitJournals(clients){
+  const journals=new Map([...clients].map(id=>[id,[]]));
+  for(const h of state.history)journals.get(h.customerId)?.push(h);
+  return journals;
+}
 function cancelRecords(ids,source){
   const before=state, wanted=new Set(ids);
   if(!ids.length||ids.length!==wanted.size||localStorage.getItem(STORAGE_KEY)!==source)return '保存内容が変わりました。再読込してください';
@@ -1880,8 +1989,17 @@ function cancelRecords(ids,source){
     const targets=state.history.filter(h=>wanted.has(h.id)).reverse();
     function stop(msg){reason=msg;throw Error(msg)}
     if(targets.length!==ids.length)stop('施術記録を確認できません');
+    const journals=visitJournals(new Set(targets.map(h=>h.customerId)));
+    const byHistory=new Map(state.bookings.filter(b=>wanted.has(b.historyId)).map(b=>[b.historyId,b]));
+    // Keep the original fee owner across undo, without changing the order of stamps.
+    const owners=new Map(targets.filter(h=>h.nomFee&&h.bookingId).map(h=>[feeKey(h.date,h.customerId,h.staffName),h.bookingId]));
+    if(owners.size)for(const b of state.bookings){
+      if(b.status!=='done'||!b.fee||!feeEligible(b.service))continue;
+      const owner=owners.get(feeKey(b.day,b.client,b.staff));
+      if(owner)b.previousFeeOwner=owner;
+    }
     for(const h of targets){
-      const b=state.bookings.find(b=>b.historyId===h.id);
+      const b=byHistory.get(h.id);
       if(h.bookingId||b){
         const issue=cancellationIssue(b,h);
         if(issue)stop(issue);
@@ -1890,24 +2008,15 @@ function cancelRecords(ids,source){
       if(lockedVisit(h))stop('精算済みのため取消できません');
       const c=clientFor(h.customerId);
       if(!c)stop('顧客情報を確認できません');
+      const journal=journals.get(c.id);
       if(hasStamp(h)){
-        const other=state.history.find(x=>!wanted.has(x.id)&&x.date===h.date&&x.customerId===h.customerId&&x.type==='hairset'&&getMenuCat(x)==='セット'&&x.stampAdded===false&&eligible(c,x.via));
-        if(other){
-          if(lockedVisit(other))stop('スタンプの引継ぎ先が精算済みです');
-          const between=state.history.slice(state.history.indexOf(h)+1,state.history.indexOf(other));
-          if(between.some(x=>x.customerId===h.customerId&&(hasStamp(x)||x.type==='free_cut')))stop('新しいスタンプ・チケット利用履歴から順に取消してください');
-          other.stampAdded=true;other.achievedFreeCut=!!h.achievedFreeCut;
-        }else{
-          if(state.history.slice(state.history.indexOf(h)+1).some(x=>x.customerId===h.customerId&&(hasStamp(x)||x.type==='free_cut')))stop('新しいスタンプ・チケット利用履歴から順に取消してください');
-          if(h.achievedFreeCut){
-            if(!c.freeCutStock)stop('獲得したチケットが使用済みです');
-            c.freeCutStock--;c.stamps=19;
-          }else c.stamps=Math.max(0,c.stamps-1);
-        }
+        const issue=undoStamp(c,h,journal,wanted,true);
+        if(issue)stop(issue);
       }else if(h.type==='free_cut')c.freeCutStock++;
-      state.history.splice(state.history.indexOf(h),1);
+      journal.splice(journal.indexOf(h),1);
       logEvent('施術取消',h.id+' '+h.staffName+' '+money(h.price+(h.nomFee||0)));
     }
+    state.history=state.history.filter(h=>!wanted.has(h.id));
     for(const h of targets)if(!transferNomination(h))stop('指名料の引継ぎ先が精算済みです');
     localStorage.setItem(STORAGE_KEY,packState(state));
   }catch(e){state=before;return reason||'保存できません。取消は行われませんでした'}
@@ -1929,7 +2038,7 @@ function undoHistory(hid,source=null){
 function setArrivalMode(cancel){openBatchTab(cancel?'undo':'visit')}
 function reviewCancel(mode,rows){
   const ids=rows.map(b=>b.historyId);
-  openConfirm('選択した来店を取り消しますか？',mode.day+'　'+selectionSize(rows)+'\n予約は残し、売上・スタンプ・チケットを再計算します。',()=>{
+  openConfirm('選択した来店を取り消しますか？',mode.day+'　'+selectionSize(rows)+(mode.excluded?'\n精算済み・チケット利用などで取消できない '+mode.excluded+'件は残します。':'')+'\n予約は残し、売上・スタンプ・チケットを再計算します。',()=>{
     if(mode!==arrivalMode||!mode.cancel||rows.length!==mode.ids.size||rows.some((b,i)=>!mode.ids.has(b.id)||b.historyId!==ids[i]))return;
     const error=cancelRecords(ids,mode.source);
     if(error)return showToast(error);
@@ -2811,17 +2920,49 @@ function paintBooking(b){
 }
 // Fit a four-character Japanese name at the same size as a short name.
 // Measure the actual typeface for longer names, including Latin text and emoji.
+const shopMeasure=document.createElement('canvas').getContext('2d');
 function fitCardNames(boxes){
+  const overview=el('calendar').classList.contains('overview');
   const sizes=[];
   for(const box of boxes){
     const text=box.firstElementChild, rect=box.getBoundingClientRect();
     if(!rect.width||!rect.height)continue;
     const font=parseFloat(getComputedStyle(text).fontSize);
-    const units=Math.max(text.firstElementChild?5:4,text.getBoundingClientRect().width/font);
+    const measured=text.getBoundingClientRect().width/font;
+    const units=Math.max(text.firstElementChild?5:4,measured);
     const size=Math.max(1,Math.floor(10*Math.min((rect.width-1)/units,rect.height-1.5))/10);
-    sizes.push([box,size]);
+    // Use the space to the left of the centered name, including its visit check.
+    const cell=box.parentElement;
+    const label=overview&&cell.closest('#board .ticketCell:not(.split)')?.querySelector('small span');
+    let shop;
+    if(label&&shopMeasure&&label.getClientRects().length){
+      const room=Math.floor((cell.clientWidth-measured*size)/2-5);
+      const full=label.title||label.textContent;
+      const chars=Array.from(full);
+      const style=getComputedStyle(label);
+      shopMeasure.font='500 10px '+style.fontFamily;
+      const width=str=>shopMeasure.measureText(str).width/10;
+      const goal=chars.length<=6&&width(full)<=4.6?full:chars.slice(0,5).join('');
+      const maxFont=Math.min(9.5,cell.clientHeight-1);
+      const px=Math.min(maxFont,Math.max(6.5,Math.floor(10*(room-1)/Math.max(1,width(goal)))/10));
+      let prefix='';
+      for(const ch of chars){
+        if(width(prefix+ch)*px>room-0.5)break;
+        prefix+=ch;
+      }
+      shop={label,full,prefix,room,px};
+    }
+    sizes.push([box,size,shop]);
   }
-  for(const [box,size] of sizes)box.style.setProperty('--name-size',size+'px');
+  for(const [box,size,shop] of sizes){
+    box.style.setProperty('--name-size',size+'px');
+    if(!shop)continue;
+    const {label,full,prefix,room,px}=shop;
+    label.title=full;
+    label.style.setProperty('--shop-room',room+'px');
+    label.style.setProperty('--shop-font',px+'px');
+    if(label.textContent!==prefix)label.textContent=prefix;
+  }
 }
 const cardObserver=typeof ResizeObserver==='function'?new ResizeObserver(entries=>fitCardNames(entries.map(e=>e.target))):null;
 document.fonts?.addEventListener('loadingdone',()=>fitCardNames(el('board').querySelectorAll('.cardName')));
@@ -2863,6 +3004,7 @@ const shortDate=d=>+d.slice(5,7)+'/'+(+d.slice(-2))+'（'+weekNames[weekday(d)]+
 const blankDay=()=>({shifts:[],blocks:[],holiday:''});
 function assigned(b,staff){
   const next={...b,staff};
+  if(staff!==b.staff)delete next.previousFeeOwner;
   if(b.preferredStaff)next.fee=staff===b.preferredStaff&&feeEligible(b.service)?b.preferredFee:0;
   return next;
 }
@@ -3138,6 +3280,17 @@ function saveControls(){
  saveState();
 }
 
+const tabletLayout=matchMedia('(min-width:700px) and (min-height:540px)');
+let tabletMode='overview',lastTabletScroll=0;
+function scaleSchedule(mode){
+  const sheet=el('sheet'),clock=el('board').querySelector('.clock');
+  if(tabletMode!=='overview'&&clock)lastTabletScroll=sheet.scrollTop/clock.offsetHeight;
+  tabletMode=mode;
+  drawCalendar();
+  const row=el('board').querySelector('.clock');
+  if(row)sheet.scrollTop=mode==='overview'?0:lastTabletScroll*row.offsetHeight;
+}
+tabletLayout.addEventListener('change',()=>{if(currentView==='calendar')drawCalendar()});
 function drawCalendar(){
   resetPick();
   if(!when())el('bookDate').value=todayStr();
@@ -3152,13 +3305,18 @@ function drawCalendar(){
   el('bookCount').textContent='予約 '+list.filter(b=>b.status==='open').length+'件　来店 '+list.filter(b=>b.status==='done').length+'件';
   const board=el('board'), sheet=el('sheet');
   const old=[sheet.scrollLeft,sheet.scrollTop];
-  const zoom=el('calendar').classList.contains('zoom'),small=window.innerWidth<700;
+  const tablet=tabletLayout.matches,overview=tablet&&tabletMode==='overview';
+  const zoom=tablet?tabletMode==='zoom':el('calendar').classList.contains('zoom'),small=window.innerWidth<700;
+  el('calendar').classList.toggle('overview',overview);
+  [...el('tabletScale').children].forEach((btn,i)=>btn.setAttribute('aria-pressed',String(tabletMode===['overview','normal','zoom'][i])));
   el('zoom').textContent=zoom?'全体':'拡大';
   // Keep all columns inside the board, including those reached by horizontal scrolling.
-  const minColumn=zoom?124:small?84:0;
-  board.style.minWidth=(42+staff.length*minColumn)+'px';
-  board.style.gridTemplateColumns='42px repeat('+Math.max(1,staff.length)+',minmax('+minColumn+'px,1fr))';
-  board.style.gridTemplateRows='42px repeat(36,'+(zoom?'52px':small?'34px':'minmax(0,1fr)')+')';
+  const minColumn=tablet?(overview?60:zoom?188:140):zoom?124:small?84:0;
+  const rail=tablet?66:42;
+  board.style.minWidth=(rail+staff.length*minColumn)+'px';
+  board.style.gridTemplateColumns=rail+'px repeat('+Math.max(1,staff.length)+',minmax('+minColumn+'px,1fr))';
+  const row=tablet?(overview?(arrivalMode?'minmax(12px,1fr)':'minmax(0,1fr)'):zoom?'62px':'44px'):zoom?'52px':small?'34px':'minmax(0,1fr)';
+  board.style.gridTemplateRows=(tablet?(overview?46:58):42)+'px repeat('+times.length+','+row+')';
   if(draft)list.push(...draft.plan);
   const lanes=new Map();
   for(const s of staff){
@@ -3169,10 +3327,10 @@ function drawCalendar(){
     }
   }
   const shown=new Set();
-  let html='<div class="head">時刻</div>'+staff.map(s=>`<button class="head" onclick="editShift()"><b>${safe(s.staff)}</b><small>${s.start} – ${s.end}</small><small>${safe(s.memo)}</small></button>`).join('');
+  let html='<div class="head">時刻</div>'+staff.map(s=>`<button class="head ${free(s.staff)?'freeHead':''}" onclick="editShift()"><b>${safe(s.staff)}</b><small>${s.start} – ${s.end}</small><small>${safe(s.memo)}</small></button>`).join('');
   times.forEach((time,r)=>{
     const hour=r%6?'':' hour';
-    html+=draft?`<button class="clock${hour}" aria-pressed="${draft.slots.some(s=>s.start===time)}" onclick="draftTime(times[${r}])" style="grid-area:${r+2}/1">${time}</button>`:`<div class="clock${hour}" style="grid-area:${r+2}/1">${time}</div>`;
+    html+=draft?`<button class="clock${hour}" aria-pressed="${draft.slots.some(s=>s.start===time)}" onclick="draftTime(times[${r}])" style="grid-area:${r+2}/1">${time}</button>`:`<div class="clock${hour}" style="grid-area:${r+2}/1">${overview?"<span>"+time+"</span>":time}</div>`;
     staff.forEach((s,j)=>{
       const cell=`data-row="${r}" data-col="${j}" style="grid-area:${r+2}/${j+2}`;
       const hits=list.filter(x=>x.staff===s.staff&&x.start===time);
@@ -3231,7 +3389,8 @@ function startEditor(b){
 function ticket(i){
   const b=state.bookings[i],c=clientFor(b.client),done=b.status==='done';
   resetPick();
-  const fee=done?(state.history.find(h=>h.id===b.historyId)?.nomFee??b.fee):effectiveFee(b);
+  const plan=done?null:feePlan([b]),previous=plan?.returns.get(b.id);
+  const fee=done?(state.history.find(h=>h.id===b.historyId)?.nomFee??b.fee):plan.charges.get(b.id)||0;
   const edit=el('ticketEdit');
   edit.hidden=b.status!=='open';
   edit.onclick=()=>{if(state.bookings[i]===b&&b.status==='open')editSlot(i)};
@@ -3246,12 +3405,13 @@ function ticket(i){
       <span>指名料</span><strong>${money(fee||0)}</strong><small>${fee?safe(payName[b.feePay]||''):''}</small>
     </div>
     ${b.note?`<p class="note">${safe(b.note)}</p>`:''}`;
+  if(previous)el('ticketInfo').insertAdjacentHTML('beforeend','<small>'+safe(feeChange(previous,b))+'</small>');
   if(!fee&&b.fee&&feeEligible(b.service))el('ticketInfo').insertAdjacentHTML('beforeend','<small>指名料は同日の別施術に計上済みです。</small>');
   if(done)el('ticketInfo').append(startEditor(b));
   if(b.preferredStaff&&b.staff!==b.preferredStaff&&!free(b.preferredStaff))el('ticketInfo').insertAdjacentHTML('beforeend','<small>希望担当 '+safe(b.preferredStaff)+' ・ 現在は指名料なし</small>');
   el('ticketButtons').innerHTML=(done?
     `<div class="visitRow"><b>✓ 来店済</b><button class="btn undoVisit" onclick="undoHistory(state.bookings[${i}].historyId,state.bookings[${i}])">来店を取り消す</button></div>`:
-    `<button class="btn btn-primary" onclick="arrive(${i})">来店済にする　${money((b.price||0)+(fee||0))}</button>`)+
+    `<button class="btn btn-primary" onclick="arrive(${i})">来店済にする　${money(plan.sum)}</button>`)+
     `<button class="btn btn-outline" onclick="closeModal('ticket');openDetail(state.bookings[${i}].client)">顧客情報・履歴</button>`+
     `<div class="rpRow"><button class="btn btn-outline" onclick="startRepeat(state.bookings[${i}],true)">${b.day<=todayStr()?'明日':'翌日'}も同じ時間</button><button class="btn btn-outline" onclick="startRepeat(state.bookings[${i}])">次回・複数日予約</button></div>`+
     (!done&&b.seriesId?`<button class="btn cancelBooking" onclick="cancelSeries(${i})">この日以降を取消</button>`:'')+
@@ -3374,10 +3534,14 @@ function cancelSlot(i){
   openConfirm('予約取消','予約を取り消しますか？',()=>{logEvent('予約取消',brief(state.bookings[i]));state.bookings[i].status='cancel';saveState();drawCalendar()});
 }
 // Each reservation owns one visit. Single and batch commits share the same journal entry.
-function recordArrival(b,stamp){
+function recordArrival(b,stamp,plan=feePlan([b])){
   const c=clientFor(b.client), achievedFreeCut=stamp&&++c.stamps>=20;
   if(achievedFreeCut){c.stamps=0;c.freeCutStock++}
-  const fee=effectiveFee(b);
+  const fee=plan.charges.get(b.id)||0,previous=plan.returns.get(b.id);
+  if(previous){
+    logEvent('指名料の復元',previous.id+' → '+b.id+' '+feeChange(previous,b));
+    previous.nomFee=0;
+  }
   b.status='done';b.historyId='h_'+uid();
   logEvent('来店',b.day+' '+brief(b)+' '+b.service+' '+money(b.price)+' 指名 '+money(fee));
   state.history.push({id:b.historyId,bookingId:b.id,via:customerRoute(c,b.via),storeId:c.storeId,storeName:getStoreName(c.storeId),customerId:c.id,date:b.day,time:b.start,type:'hairset',staffName:b.staff,menuCategory:b.service,menuName:b.service,price:b.price,payMethod:b.pay,note:b.note||'',requestedNomFee:feeEligible(b.service)?b.fee:0,nomFee:fee,nomPayMethod:b.feePay,achievedFreeCut,stampAdded:stamp});
@@ -3414,7 +3578,7 @@ function startArrival(){
   const books=activeBooks(when());
 
   resetPick();clearMove();
-  arrivalMode={records:new Map(state.history.filter(h=>h.date===when()).map(h=>[h.id,h])),cancel:!books.some(b=>b.status==="open"),day:when(),ids:new Set(),source:localStorage.getItem(STORAGE_KEY)};
+  arrivalMode={records:new Map(state.history.filter(h=>h.date===when()).map(h=>[h.id,h])),cancel:books.some(b=>b.status==="done")&&!books.some(b=>b.status==="open"&&!free(b.staff)&&state.staffList.includes(b.staff)),day:when(),ids:new Set(),source:localStorage.getItem(STORAGE_KEY)};
   document.body.classList.add('arriving');el('arrivalPanel').hidden=false;
   openBatchTab(!books.length?'book':arrivalMode.cancel?'undo':'visit');
 }
@@ -3441,9 +3605,23 @@ function selectArrivals(all){
   if(arrivalMode.tab==='book')return applyDraft([],new Set(),true);
   const ids=arrivalMode.ids;ids.clear();
   let skipped=0;
+  arrivalMode.excluded=0;
   if(all)for(const b of activeBooks(when()).filter(b=>b.status===(arrivalMode.cancel?'done':'open'))){
     if(arrivalIssue(b))skipped++;else ids.add(b.id);
   }
+  if(arrivalMode.cancel&&ids.size){
+    const rows=selectedBookings(),wanted=new Set(rows.map(b=>b.historyId));
+    const journals=visitJournals(new Set(rows.map(b=>b.client)));
+    // Do not let one protected visit block the rest of a full selection.
+    for(const b of rows){
+      const c=clientFor(b.client),h=arrivalMode.records.get(b.historyId),journal=journals.get(b.client);
+      if(!c||(hasStamp(h)&&undoStamp(c,h,journal,wanted,false))||
+         (h.nomFee&&nominationTarget(h,journal.filter(x=>!wanted.has(x.id)))===false)){
+        ids.delete(b.id);skipped++;
+      }
+    }
+  }
+  arrivalMode.excluded=skipped;
   renderArrivals();
   if(skipped)showToast('処理できない '+skipped+'件を除外');
 }
@@ -3455,7 +3633,7 @@ function toggleArrival(i){
     if(issue)return showToast(issue);
     ids.add(b.id);
   }
-  renderArrivals();
+  arrivalMode.excluded=0;renderArrivals();
 }
 function selectedBookings(){
   return activeBooks(arrivalMode.day).filter(b=>arrivalMode.ids.has(b.id)).sort((a,b)=>a.start.localeCompare(b.start));
@@ -3467,26 +3645,50 @@ function requestedFee(day,customer,staff,menu,amount){
   if(!amount||!feeEligible(menu))return 0;
   return state.history.some(h=>h.date===day&&h.customerId===customer&&h.staffName===staff&&h.nomFee>0&&!isSalon(h))?0:amount;
 }
-function effectiveFee(b){return requestedFee(b.day,b.client,b.staff,b.service,b.fee)}
-function bookingSum(rows){
-  const used=new Set();
+// The same fee allocation is used for preview and commit. Only move a fee back
+// from an unsettled service that shared it before cancellation.
+function feePlan(rows){
+  const groups=new Map(),charges=new Map(),returns=new Map();
   let sum=0;
   for(const b of rows){
     sum+=b.price;
     if(!b.fee||!feeEligible(b.service))continue;
     const key=feeKey(b.day,b.client,b.staff);
-    if(!used.has(key))sum+=effectiveFee(b);
-    used.add(key);
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(b);
   }
-  return sum;
+  for(const group of groups.values()){
+    const b=group.find(x=>x.previousFeeOwner===x.id)||group[0];
+    const current=state.history.find(h=>h.date===b.day&&h.customerId===b.client&&h.staffName===b.staff&&h.nomFee>0&&!isSalon(h));
+    if(current){
+      if(b.previousFeeOwner!==b.id||!current.bookingId||lockedVisit(current))continue;
+      const peer=state.bookings.find(x=>x.id===current.bookingId&&x.historyId===current.id);
+      if(peer?.previousFeeOwner!==b.id||current.nomFee===b.fee&&current.nomPayMethod===b.feePay)continue;
+      if(b.feePay==='receivable'&&(state.collections||[]).some(p=>p.id===clientFor(b.client).storeId&&p.month===b.day.slice(0,7)))continue;
+      returns.set(b.id,current);
+      sum-=current.nomFee;
+    }
+    charges.set(b.id,b.fee);
+    sum+=b.fee;
+  }
+  return {sum,charges,returns};
+}
+function bookingSum(rows){return feePlan(rows).sum}
+function feeChange(h,b){
+  return '指名料を元の施術に戻します：'+money(h.nomFee)+'（'+payName[h.nomPayMethod]+'）→ '+money(b.fee)+'（'+payName[b.feePay]+'）';
+}
+function nominationTarget(h,history){
+  const same=history.filter(other=>other!==h&&other.date===h.date&&other.customerId===h.customerId&&other.staffName===h.staffName);
+  if(same.some(other=>other.nomFee))return null;
+  const next=same.find(other=>other.requestedNomFee>0);
+  if(!next)return null;
+  if(lockedVisit(next)||next.nomPayMethod==='receivable'&&(state.collections||[]).some(p=>p.id===next.storeId&&p.month===next.date.slice(0,7)))return false;
+  return next;
 }
 function transferNomination(h){
   if(!h.nomFee)return true;
-  const same=state.history.filter(other=>other!==h&&other.date===h.date&&other.customerId===h.customerId&&other.staffName===h.staffName);
-  if(same.some(other=>other.nomFee))return true;
-  const next=same.find(other=>other.requestedNomFee>0);
-  if(!next)return true;
-  if(lockedVisit(next)||next.nomPayMethod==='receivable'&&(state.collections||[]).some(p=>p.id===next.storeId&&p.month===next.date.slice(0,7)))return false;
+  const next=nominationTarget(h,state.history);
+  if(!next)return next!==false;
   next.nomFee=next.requestedNomFee;
   logEvent('指名料の引継ぎ',next.id+' '+money(next.nomFee));
   return true;
@@ -3498,7 +3700,7 @@ function openBatchTab(tab){
   if(!m||m.tab===tab)return;
   function change(){
     if(arrivalMode!==m)return;
-    m.tab=tab;m.cancel=tab==='undo';m.ids.clear();
+    m.excluded=0;m.tab=tab;m.cancel=tab==='undo';m.ids.clear();
     m.slots=[];m.plan=[];m.extra=daily().extra||0;
     document.body.classList.toggle('bookingBatch',tab==='book');
     document.body.classList.toggle('undoing',m.cancel);
@@ -3672,7 +3874,7 @@ function renderArrivals(){
     node.disabled=b.status!==(cancel?'done':'open');
   }
   el('arrivalCount').textContent=selectionSize(rows);
-  el('arrivalTotal').textContent=cancel?'予約は残ります':'合計 '+money(bookingSum(rows));
+  el('arrivalTotal').textContent=cancel?(arrivalMode.excluded?'取消対象外 '+arrivalMode.excluded+'件':'予約は残ります'):'合計 '+money(bookingSum(rows));
   el('commitArrival').textContent=cancel?rows.length+'件の来店を取消':'まとめて来店確定';
   el('commitArrival').disabled=!rows.length;
   list.innerHTML=rows.length?rows.map(b=>{
@@ -3699,8 +3901,9 @@ function reviewArrivals(){
       stamped.add(b.client);stamps.add(b.id);
     }
   }
-  const sum=bookingSum(rows),salon=bookingSum(rows.filter(b=>b.service==='美容メニュー'));
+  const {sum,returns}=feePlan(rows),salon=bookingSum(rows.filter(b=>b.service==='美容メニュー'));
   const msg=[mode.day+'　'+selectionSize(rows),rows.some(b=>b.fee)&&sum<totalOf(rows,b=>b.price+b.fee)?'同日・同じお客様・同じ担当の指名料は1回のみです。':'','合計 '+money(sum)+'（指名料込）',salon?'うち美容売掛 '+money(salon):'','スタンプ付与 '+stamps.size+'人（同日1回）',
+    ...rows.filter(b=>returns.has(b.id)).map(b=>clientFor(b.client).name+' '+feeChange(returns.get(b.id),b)),
     warn.size?'同日の個別記録あり：'+[...warn].join('、')+'。重複する場合は選択を解除してください。':'',
     '選択した予約を来店済みにしますか？'].filter(Boolean).join('\n');
   openConfirm('まとめて来店',msg,()=>{
@@ -3711,7 +3914,9 @@ function reviewArrivals(){
     try{
       state=JSON.parse(JSON.stringify(before));
       const byId=new Map(state.bookings.map(b=>[b.id,b]));
-      for(const b of rows)if(recordArrival(byId.get(b.id),stamps.has(b.id)))awards++;
+      const plan=feePlan(rows);
+      if(plan.sum!==sum)throw Error('指名料が変更されています');
+      for(const b of rows)if(recordArrival(byId.get(b.id),stamps.has(b.id),plan))awards++;
       logEvent('まとめて来店',mode.day+' '+selectionSize(rows)+' '+money(sum));
       after=packState(state);
       localStorage.setItem(STORAGE_KEY,after);
