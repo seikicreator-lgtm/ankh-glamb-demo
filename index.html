@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ANKH TEST 22 | 公開デモ</title>
+  <title>ANKH TEST 23 | 公開デモ</title>
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
@@ -794,7 +794,7 @@ body:has(#castPanel.show){overflow:hidden}
     <div class="lock-sub">HAIR &amp; MAKE</div>
     <div class="lock-divider"></div>
     <div class="lock-prompt">公開デモ｜実際の顧客情報は入力しないでください</div>
-    <div class="lock-demo-pill">テスト22 ・ 体験用番号 1234</div>
+    <div class="lock-demo-pill">テスト23 ・ 体験用番号 1234</div>
     <div class="pin-dots" id="pinDots">
       <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
     </div>
@@ -3948,6 +3948,7 @@ function enableMoves(){
   function stop(){
     if(!press)return;
     clearTimeout(press.timer);
+    if(press.frame)cancelAnimationFrame(press.frame);
     press.source.classList.remove('moving');
     press.target?.classList.remove('target');
     if(press.held)stopClick=Date.now()+450;
@@ -3973,6 +3974,39 @@ function enableMoves(){
       press.held=true;source.classList.add('moving');showToast('移動先で離してください');
     },500);
   }
+  // Scroll only the schedule. The sticky time rail and staff header act as edges.
+  function highlight(x,y){
+    const target=document.elementFromPoint(x,y)?.closest('#board .empty,#board .ticketCell');
+    if(press.target===target)return;
+    press.target?.classList.remove('target');
+    press.target=target;
+    target?.classList.add('target');
+  }
+  function edgeSpeed(value,low,high){
+    const band=Math.min(22,(high-low)/4);
+    const offset=value<low+band?value-low-band:Math.max(0,value-high+band);
+    return Math.sign(offset)*Math.min(480,Math.abs(offset)*16);
+  }
+  function scrollHeld(now){
+    if(!press?.held)return;
+    press.frame=0;
+    if(!press.source.isConnected||!sheet.clientHeight||arrivalMode)return cancelPress();
+    const {cx,cy}=press;
+    const rect=sheet.getBoundingClientRect(),corner=board.firstElementChild.getBoundingClientRect();
+    const vx=edgeSpeed(cx,corner.right,rect.right);
+    const vy=edgeSpeed(cy,corner.bottom,rect.bottom);
+    const dt=Math.max(0,Math.min(40,now-press.lastFrame))/1000;
+    press.lastFrame=now;
+    const maxX=sheet.scrollWidth-sheet.clientWidth,maxY=sheet.scrollHeight-sheet.clientHeight;
+    const canX=vx<0?sheet.scrollLeft>0:vx>0&&sheet.scrollLeft<maxX;
+    const canY=vy<0?sheet.scrollTop>0:vy>0&&sheet.scrollTop<maxY;
+    if(!canX&&!canY)return;
+    press.left=canX?Math.max(0,Math.min(maxX,press.left+vx*dt)):sheet.scrollLeft;
+    press.top=canY?Math.max(0,Math.min(maxY,press.top+vy*dt)):sheet.scrollTop;
+    sheet.scrollTo(press.left,press.top);
+    highlight(cx,cy);
+    press.frame=requestAnimationFrame(scrollHeld);
+  }
   function move(e,p){
     if(!press)return;
     if(!press.held){
@@ -3980,8 +4014,13 @@ function enableMoves(){
       return;
     }
     if(e.cancelable)e.preventDefault();
-    const target=document.elementFromPoint(p.clientX,p.clientY)?.closest('#board .empty,#board .ticketCell');
-    press.target?.classList.remove('target');press.target=target;target?.classList.add('target');
+    if(!press.source.isConnected||arrivalMode)return cancelPress();
+    press.cx=p.clientX;press.cy=p.clientY;
+    highlight(press.cx,press.cy);
+    if(!press.frame){
+      press.lastFrame=performance.now();
+      press.frame=requestAnimationFrame(scrollHeld);
+    }
   }
   function finish(e,p){
     if(!press)return;
@@ -4004,9 +4043,11 @@ function enableMoves(){
   window.addEventListener('mousemove',e=>move(e,e));
   window.addEventListener('mouseup',e=>finish(e,e));
   sheet.addEventListener('scroll',()=>{
-    if(press&&(sheet.scrollLeft!==press.left||sheet.scrollTop!==press.top))cancelPress();
+    if(press&&!press.held&&(sheet.scrollLeft!==press.left||sheet.scrollTop!==press.top))cancelPress();
   });
   window.addEventListener('blur',cancelPress);
+  window.addEventListener('pagehide',cancelPress);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelPress()});
 }
 enableMoves();
 // One card per staff/customer/day, with all the original transactions retained.
