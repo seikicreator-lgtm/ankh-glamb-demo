@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="ankh-release" content="demo-24">
-  <title>ANKH TEST 24 | 公開デモ</title>
+  <meta name="ankh-release" content="demo-25">
+  <title>ANKH TEST 25 | 公開デモ</title>
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
@@ -787,7 +787,13 @@ body:has(#castPanel.show){overflow:hidden}
 #board .head.freeHead{background:#346368;border-color:#50797e}
 #board .head.freeHead small{color:white}
 </style>
-</head>
+<style>
+#ledger .draftInfo:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:9px 0}
+#ledger .draftInfo small{flex:1 1 120px;font-size:13px;font-weight:bold}
+#ledger .draftInfo .step{font-size:12px;min-height:36px;padding:6px}
+#ledger .draftInfo button[hidden],#ledger .draftInfo[hidden]{display:none}
+#ledger button:disabled{opacity:.48}
+</style></head>
 <body>
 
   <div id="lockScreen">
@@ -795,7 +801,7 @@ body:has(#castPanel.show){overflow:hidden}
     <div class="lock-sub">HAIR &amp; MAKE</div>
     <div class="lock-divider"></div>
     <div class="lock-prompt">公開デモ｜実際の顧客情報は入力しないでください</div>
-    <div class="lock-demo-pill">テスト24 ・ 体験用番号 1234</div>
+    <div class="lock-demo-pill">テスト25 ・ 体験用番号 1234</div>
     <div class="pin-dots" id="pinDots">
       <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
     </div>
@@ -1509,7 +1515,7 @@ body:has(#castPanel.show){overflow:hidden}
         document.getElementById('viewReport').classList.add('active');
         document.getElementById('navReport').classList.add('active');
         header.innerHTML = `<button class="header-btn" onclick="goBack()">＜ 戻る</button><div class="header-title-center">集計</div>`;
-        renderStoreDropdowns(); backReport();
+        renderStoreDropdowns(); resumeReport();
       } else if (view === 'settings') {
         document.getElementById('viewSettings').classList.add('active');
         
@@ -2440,7 +2446,7 @@ function reviewCancel(mode,rows){
       const trimmed = newName.trim();if(free(trimmed)||/[<>"']/.test(trimmed))return renderSettings(); const oldName = state.staffList[index];
       if (!trimmed || trimmed === oldName) return renderSettings();
       if (state.staffList.includes(trimmed)) { showToast('同じ名前のスタッフが既に存在します'); return renderSettings(); }
-      state.staffList[index] = trimmed; state.staffColors[trimmed] = state.staffColors[oldName] || 'blue'; delete state.staffColors[oldName];
+      renameCheckDrafts(oldName,trimmed);state.staffList[index] = trimmed; state.staffColors[trimmed] = state.staffColors[oldName] || 'blue'; delete state.staffColors[oldName];
       Object.values(state.days||{}).forEach(d=>[...d.shifts,...d.blocks].forEach(x=>{if(x.staff===oldName)x.staff=trimmed}));[...(state.bookings||[]),...(state.series||[])].forEach(b=>{if(b.staff===oldName)b.staff=trimmed;if(b.preferredStaff===oldName)b.preferredStaff=trimmed}); state.history.forEach(h => { if (h.staffName === oldName) h.staffName = trimmed; });
       state.customers.forEach(c => { if (c.shimei === oldName) c.shimei = trimmed; });
       if (state.lastStaffName === oldName) state.lastStaffName = trimmed;
@@ -2522,9 +2528,9 @@ function reviewCancel(mode,rows){
           saveState();
           renderStoreDropdowns();
           renderSettings();
-          showToast('バックアップから復元しました');
+          clearWork();showToast('バックアップから復元しました');
         }
-      } else if (pinConfirmAction === 'wipe') { state.customers = []; state.history = []; state.bookings=[];state.series=[];state.days={};state.audit=[];state.collections=[]; saveState(); renderStoreDropdowns(); renderSettings(); showToast('全顧客データを消去しました'); }
+      } else if (pinConfirmAction === 'wipe') { state.customers = []; state.history = []; state.bookings=[];state.series=[];state.days={};state.audit=[];state.collections=[]; saveState(); clearWork(); renderStoreDropdowns(); renderSettings(); showToast('全顧客データを消去しました'); }
       else if(pinConfirmAction==='reset'){
         const next=createSeedData();
         next.passcode=state.passcode;
@@ -2532,7 +2538,7 @@ function reviewCancel(mode,rows){
           localStorage.setItem(STORAGE_KEY+'_previous',packState(state));
           localStorage.setItem(STORAGE_KEY,packState(next));
         } catch {return showToast('空き容量不足のため初期化を中止しました')}
-        clearMove();state=next;renderStoreDropdowns();renderSettings();showToast('半年分のサンプルを用意しました');
+        clearMove();clearWork();state=next;renderStoreDropdowns();renderSettings();showToast('半年分のサンプルを用意しました');
       }
     }
 
@@ -2667,9 +2673,7 @@ function showExtra(view){
     drawCalendar();
   } else {
     el('appHeader').innerHTML=`<button class="header-btn" onclick="switchView('customers')">＜ 戻る</button><div class="header-title-center">売上分析</div>`;
-    metricKey='';
-    el('insStore').replaceChildren(new Option('全契約店',''),...[...state.stores,getStore('general'),getStore('hpb')].map(s=>new Option(s.name,s.id)));
-    drawInsights();
+    resumeAnalysis();
   }
 }
 let periodOffset=0, metricKey='', breakdown='day';
@@ -2851,6 +2855,7 @@ function heatCard(rows,from,to,store){
     ${rate?`<small class="rateNote">${store?'選択店の':''}来店済みの施術時間 ÷ 休憩を除く全員の勤務時間<br>「—」は勤務枠なし</small>`:''}</div>`;
 }
 function drawInsights(){
+ writeWork('analysis',{store:el('insStore').value,mode:el('spanDays').value,from:el('dateFrom').value,to:el('dateTo').value,offset:periodOffset,metric:metricKey,unit:breakdown,heat:heatMode});
  const mode=el('spanDays').value, store=el('insStore').value, root=el('metrics');
  const [a,b]=periodRange(mode,periodOffset),n=dayCount(a,b);
  for(const opt of el('spanDays').options){
@@ -4271,6 +4276,155 @@ function previousBackup(){
   pendingBackupData=unpackState(raw);openPinConfirm('restore');
 }
 
+// 下書きは正式な記録・バックアップと分離。売掛は請求月、他は営業日単位。
+const workKey=part=>STORAGE_KEY+':work25:'+part;
+function readWork(part){
+ try{return JSON.parse(localStorage.getItem(workKey(part))||'null')}
+ catch{return null}
+}
+function writeWork(part,value){
+ try{
+  if(value==null)localStorage.removeItem(workKey(part));
+  else localStorage.setItem(workKey(part),JSON.stringify(value));
+  return true;
+ }catch{showToast('下書きを保存できません。端末の空き容量を確認してください');return false}
+}
+function renameCheckDrafts(oldName,newName){
+ const prefix=workKey('["checks",');
+ for(const key of Object.keys(localStorage)){
+  if(!key.startsWith(prefix))continue;
+  let scope;
+  try{scope=JSON.parse(key.slice(workKey('').length))}catch{continue}
+  if(scope[2]!==oldName)continue;
+  const value=readWork(JSON.stringify(scope));
+  if(value&&writeWork(JSON.stringify(['checks',scope[1],newName]),value))localStorage.removeItem(key);
+ }
+}
+function clearWork(){
+ for(const key of Object.keys(localStorage))if(key.startsWith(workKey('')))localStorage.removeItem(key);
+ workForms.clear();ledgerSource=null;bookDay='';bookTab='cash';metricKey='';periodOffset=0;
+ el('ledger').replaceChildren();el('ledger').hidden=true;el('reportsBody').hidden=false;
+ el('insStore').value='';el('spanDays').value='1';
+}
+function resumeReport(){
+ const view=readWork('ledger');
+ if(view?.open&&/^\d{4}-\d\d-\d\d$/.test(view.day)&&['cash','bill','due','checks','audit'].includes(view.tab)){
+  bookDay=view.day;openLedger(view.tab);
+ }else backReport();
+}
+function resumeAnalysis(){
+ const pref=readWork('analysis')||{};
+ const s=el('insStore');
+ s.replaceChildren(new Option('全契約店',''),...[...state.stores,getStore('general'),getStore('hpb')].map(s=>new Option(s.name,s.id)));
+ if([...s.options].some(o=>o.value===pref.store))s.value=pref.store;
+ if([...el('spanDays').options].some(o=>o.value===pref.mode))el('spanDays').value=pref.mode;
+ el('dateFrom').value=pref.from||'';el('dateTo').value=pref.to||'';
+ periodOffset=Number.isInteger(pref.offset)?pref.offset:0;
+ metricKey=Object.keys(metricTitles).includes(pref.metric)?pref.metric:'';
+ breakdown=['day','week','month'].includes(pref.unit)?pref.unit:'day';
+ heatMode=['count','sales','rate'].includes(pref.heat)?pref.heat:'count';
+ drawInsights();
+}
+const workForms=new Map();
+let ledgerSource=null;
+function ledgerCurrent(){
+ if(ledgerSource===localStorage.getItem(STORAGE_KEY))return true;
+ showToast('別の画面で記録が変わりました。再読み込みしてください');return false;
+}
+function readyWork(id){
+ return ledgerCurrent()&&!!workForms.get(id)?.ready();
+}
+function bindWork(ids,scope,signature,button,warning){
+ const key=JSON.stringify(scope),fields=ids.map(el), first=fields[0];
+ const values=()=>fields.map(n=>n.type==='checkbox'?n.checked:n.value);
+ const initial=values(),sig=JSON.stringify(signature);
+ let draft=readWork(key),failed=false;
+ if(!Array.isArray(draft?.values)||draft.values.length!==ids.length)draft=null;
+ const restore=arr=>fields.forEach((n,i)=>{if(n.type==='checkbox')n.checked=arr[i]===true;else n.value=arr[i]});
+ const changed=()=>draft&&draft.sig!==sig;
+ const bar=document.createElement('div');
+ bar.className='draftInfo';
+ bar.innerHTML='<small role="status"></small><button type="button" class="step">変更を確認</button><button type="button" class="step">下書きを破棄</button>';
+ const [msg,review,clear]=bar.children;
+ button.before(bar);
+ function paint(){
+  bar.hidden=!draft&&!failed;
+  const stale=!!changed();
+  review.hidden=!stale;button.disabled=stale;
+  msg.textContent=failed?'保存できません。空き容量を確認してください':stale?warning:'下書き保存済み';
+  msg.style.color=failed||stale?'#a83928':'#12695f';
+ }
+ function update(){
+  const v=values();
+  draft=JSON.stringify(v)===JSON.stringify(initial)?null:{sig:draft?.sig??sig,values:v};
+  failed=!writeWork(key,draft);paint();
+ }
+ if(draft){
+  restore(draft.values);
+  const section=first.closest('details');
+  if(section)section.open=true;
+ }
+ for(const field of fields)field.addEventListener(field.type==='checkbox'?'change':'input',update);
+ clear.onclick=()=>openConfirm('この下書きを破棄しますか？','入力前の表示に戻します。保存済みの記録は変わりません。',()=>{
+  if(!writeWork(key,null))return;
+  draft=null;failed=false;restore(initial);paint();
+  if(ids[0]==='pouch')checkCash(false);
+ });
+ review.onclick=()=>openConfirm('変更後の明細を確認しましたか？',warning+(ids[0]==='slip'?' チェックを外します。新しい明細で確認し直してください。':' 入力中の数値を残して再確認します。まだ確定されません。'),()=>{
+  if(!ledgerCurrent()||!draft)return;
+  if(ids[0]==='slip')restore(initial);
+  draft.sig=sig;update();
+ });
+ workForms.set(ids[0],{key,ready:()=>!changed()});
+ paint();
+}
+// 残高がなくなり入力欄が消えた場合も、下書きの確認・破棄は可能にする。
+function unavailableWork(tab){
+ if(tab!=='cash'&&tab!=='bill')return;
+ const scope=tab==='cash'?['exchange',bookDay]:['bill',bookDay.slice(0,7)];
+ const prefix=workKey(JSON.stringify(scope).slice(0,-1));
+ const visible=new Set([...workForms.values()].map(f=>workKey(f.key)));
+ for(const key of Object.keys(localStorage)){
+  if(!key.startsWith(prefix)||visible.has(key))continue;
+  const part=key.slice(workKey('').length),draft=readWork(part);
+  if(!draft?.values)continue;
+  let id;try{id=JSON.parse(part)[2]}catch{continue}
+  const bar=document.createElement('div');bar.className='draftInfo';
+  const info=document.createElement('small');info.style.color='#a83928';
+  info.textContent=tab==='cash'?'未交換分がなくなりました。以前のチェックは未確定です。':
+    (getStore(id)?.name||'契約店')+' の回収対象がなくなりました。下書き '+(draft.values[0]||'未入力')+' 円';
+  const clear=document.createElement('button');clear.className='step';clear.textContent='下書きを破棄';
+  clear.onclick=()=>openConfirm('下書きを破棄しますか？',info.textContent,()=>{if(writeWork(part,null))bar.remove()});
+  bar.append(info,clear);el('bookPanel').prepend(bar);
+ }
+}
+function attachWork(tab){
+ workForms.clear();
+ ledgerSource=localStorage.getItem(STORAGE_KEY);
+ const submit=id=>el(id).closest('.card').querySelector('button.btn');
+ if(tab==='cash'){
+  const rows=dayRows();
+  const amounts=rows.map(h=>[h.id,h.price,h.payMethod,h.nomFee,h.nomPayMethod,!!h.converted]);
+  bindWork(['pouch','counted','cashIn','cashOut','cashMemo'],['cash',bookDay],amounts,submit('pouch'),'売上・入金に変更があります。残高と差額を再確認してください。');
+  if(el('slip')){
+   const key=['exchange',bookDay],who=cardRows().map(h=>[h.id,moneyPart(h,'card')]);
+   bindWork(['slip','received'],key,who,submit('slip'),'未交換明細が変わりました。伝票と受領額を再確認してください。');
+  }
+  checkCash(false);
+ }
+ if(tab==='bill')invoices().forEach((r,i)=>{
+  const id='bill'+i,key=['bill',bookDay.slice(0,7),r.id];
+  if(el(id))bindWork([id],key,[r.hair,r.salon,r.paid],submit(id),'請求額・回収残高が変わりました。入力額を再確認してください。');
+ });
+ if(tab==='checks'){
+  const rows=dayRows();
+  [...new Set([...state.staffList,...rows.map(h=>h.staffName)])].forEach((name,i)=>{
+   const id='checkN'+i;
+   bindWork([id,'checkSum'+i],['checks',bookDay,name],rows.filter(h=>h.staffName===name).map(h=>[h.id,h.price,h.nomFee]),submit(id),'担当の売上に変更があります。件数と金額を再確認してください。');
+  });
+ }
+ unavailableWork(tab);
+}
 let bookDay='',bookTab='cash';
 function moneyPart(h,m){
   return (h.payMethod===m?Number(h.price||0):0)+(h.nomPayMethod===m?Number(h.nomFee||0):0);
@@ -4283,11 +4437,13 @@ const validAmount=n=>Number.isSafeInteger(n)&&n>=0;
 const dayBook=()=>daily(bookDay);
 const cardRows=()=>dayRows().filter(h=>moneyPart(h,'card')>0&&!h.converted);
 const btn=(label,call)=>`<button class="btn btn-outline" onclick="${call}">${label}</button>`;
-function keep(action,msg){
- logEvent(action,bookDay+' '+msg);saveState();openLedger(bookTab);showToast(action);
+function keep(action,msg,draftId){
+ logEvent(action,bookDay+' '+msg);saveState();
+ if(draftId)writeWork(workForms.get(draftId).key,null);
+ openLedger(bookTab);showToast(action);
 }
 function openLedger(tab='cash'){
- bookDay=bookDay||todayStr();bookTab=tab;
+ bookDay=bookDay||todayStr();bookTab=tab;writeWork('ledger',{open:true,day:bookDay,tab});
  el('reportsBody').hidden=true;
  el('ledger').hidden=false;
  const tabs={cash:'レジ締め',bill:'売掛回収',due:'未収',checks:'指名照合',audit:'履歴'};
@@ -4299,9 +4455,10 @@ function openLedger(tab='cash'){
  if(tab==='bill')renderBills(panel);
  if(tab==='due')renderDue(panel);
  if(tab==='checks')renderChecks(panel);
+ attachWork(tab);
  if(tab==='audit')panel.innerHTML='<div class="card">全日付の操作履歴'+(state.audit||[]).map(a=>line(a.action+' '+new Date(a.at).toLocaleString('ja-JP'),a.detail)).join('')+'</div>';
 }
-function backReport(){el('ledger').hidden=true;el('reportsBody').hidden=false;renderReport()}
+function backReport(){writeWork('ledger',null);el('ledger').hidden=true;el('reportsBody').hidden=false;renderReport()}
 function renderMoney(panel){
  const rows=dayRows(),raw=totalOf(rows,h=>moneyPart(h,'cash')), converted=totalOf(rows.filter(h=>h.converted),h=>moneyPart(h,'card'));
  const waiting=cardRows(),sum=totalOf(waiting,h=>moneyPart(h,'card'));
@@ -4324,11 +4481,12 @@ function renderMoney(panel){
  panel.oninput=()=>checkCash(false);checkCash(false);
 }
 function settleCards(){
+ if(!readyWork('slip'))return;
  if(!el('slip').checked||!el('received').checked)return showToast('伝票と現金の受領を確認してください');
  const rows=cardRows(),now=new Date().toISOString();
  if(!rows.length)return;
  rows.forEach(h=>h.converted=now);
- keep('現金交換',money(totalOf(rows,h=>moneyPart(h,'card')))+' '+rows.map(h=>h.id).join(', '));
+ keep('現金交換',money(totalOf(rows,h=>moneyPart(h,'card')))+' '+rows.map(h=>h.id).join(', '),'slip');
 }
 function checkCash(commit){
  const [pouch,counted,cashIn,cashOut]=['pouch','counted','cashIn','cashOut'].map(id=>el(id).valueAsNumber);
@@ -4336,10 +4494,11 @@ function checkCash(commit){
  const expected=pouch+sales+cashIn-cashOut,diff=counted-expected;
  el('diff').innerHTML=line('理論残高',Number.isFinite(expected)?money(expected):'—')+line('差額',Number.isFinite(diff)?money(diff):'未入力');
  if(!commit)return;
+ if(!readyWork('pouch'))return;
  if(![pouch,counted,cashIn,cashOut].every(validAmount))return showToast('各金額を整数で入力してください');
  const memo=el('cashMemo').value;
  dayBook().count={sales,pouch,counted,cashIn,cashOut,diff,memo,at:new Date().toLocaleString('ja-JP')};
- keep('現金照合','実査 '+money(counted)+' 差額 '+money(diff)+' '+memo);
+ keep('現金照合','実査 '+money(counted)+' 差額 '+money(diff)+' '+memo,'pouch');
 }
 function invoices(){
  const month=bookDay.slice(0,7),map=new Map();
@@ -4361,10 +4520,12 @@ function renderBills(panel){
  ${r.hair+r.salon>r.paid?amountInput('bill'+i,r.hair+r.salon-r.paid)+btn('回収額を記録','collect('+i+')'):''}</details>`).join('')+'<small>回収日は操作当日。請求月は上部の日付で切替。</small>';
 }
 function collect(i){
+ if(!readyWork('bill'+i))return;
  const x=invoices()[i],value=el('bill'+i).valueAsNumber;
  if(!validAmount(value)||!value||value>x.hair+x.salon-x.paid)return showToast('残高以内で入力してください');
  openConfirm('売掛回収',x.name+'　'+money(value)+' を回収済みにしますか？',()=>{
-   (state.collections??=[]).push({month:bookDay.slice(0,7),id:x.id,value,date:todayStr()});keep('売掛回収',x.name+' '+money(value));
+   if(!readyWork("bill"+i))return;
+   (state.collections??=[]).push({month:bookDay.slice(0,7),id:x.id,value,date:todayStr()});keep('売掛回収',x.name+' '+money(value),'bill'+i);
  });
 }
 function renderDue(panel){
@@ -4374,6 +4535,7 @@ function renderDue(panel){
 function repay(i){
  const h=state.history[i];if(h.repaid)return;
  openConfirm('未収の回収',clientFor(h.customerId).name+'　'+money(moneyPart(h,'due')),()=>{
+   if(!ledgerCurrent())return;
    h.repaid=todayStr();keep('未収回収',h.id+' '+money(moneyPart(h,'due')));
  });
 }
@@ -4391,12 +4553,13 @@ function renderChecks(panel){
  }).join('');
 }
 function checkStaff(i){
+ if(!readyWork('checkN'+i))return;
  const rows=dayRows(),name=[...new Set([...state.staffList,...rows.map(h=>h.staffName)])][i];
  const nom=rows.filter(h=>h.staffName===name&&h.nomFee>0);
  const n=el('checkN'+i).valueAsNumber,sum=el('checkSum'+i).valueAsNumber;
  if(!validAmount(n)||!validAmount(sum))return showToast('件数と金額を確認してください');
  dayBook().checks=[...(dayBook().checks||[]).filter(x=>x.name!==name),{name,n,sum,sig:nom.map(h=>h.id+'-'+h.nomFee).join(',')}];
- keep('指名照合',name+' '+n+'件 '+money(sum));
+ keep('指名照合',name+' '+n+'件 '+money(sum),'checkN'+i);
 }
 function exportRows(rows){
  const table=[['ID','日付','時刻','契約店','顧客ID','担当','経路','メニュー','技術料','支払い','指名料','支払い','現金交換'],...rows.map(h=>[h.id,h.date,h.time,bookedName(h),h.customerId,h.staffName,h.via,h.menuName,h.price,payName[h.payMethod],h.nomFee,payName[h.nomPayMethod],h.converted])];
@@ -4409,6 +4572,7 @@ function exportRows(rows){
       entry.searchParams.delete('demo');
       try{window.history.replaceState(window.history.state,'',entry.href)}catch{}
     }
+    if(localStorage.getItem(STORAGE_KEY)===null)clearWork();
     loadState();
     setupUpdates();
     window.addEventListener('resize',()=>{if(currentView==='calendar'&&el('calendar').classList.contains('active')&&window.innerWidth!==lastWidth){lastWidth=window.innerWidth;drawCalendar()}});
